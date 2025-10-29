@@ -1,24 +1,34 @@
-﻿namespace oxandoGeraetePool
+﻿using oxandoGeraetePool.Models;
+using oxandoGeraetePool.Services;
+using System.Collections.ObjectModel;
+
+namespace oxandoGeraetePool
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        private readonly DatabaseService _database;
+        private ObservableCollection<Geraet> _geraete;
 
         public MainPage()
         {
             InitializeComponent();
+            _database = new DatabaseService();
+            _geraete = new ObservableCollection<Geraet>();
+            //GeraeteCollectionView.ItemsSource = _geraete;
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        protected override async void OnAppearing()
         {
-            count++;
+            base.OnAppearing();
+            await LadeGeraeteAsync();
+        }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        private async Task LadeGeraeteAsync()
+        {
+            var geraeteAusDb = await _database.GetGeraeteAsync();
+            _geraete.Clear();
+            foreach (var g in geraeteAusDb)
+                _geraete.Add(g);
         }
     }
 }
