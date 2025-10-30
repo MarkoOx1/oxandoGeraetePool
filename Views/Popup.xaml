@@ -14,11 +14,23 @@
                    HorizontalOptions="Center" />
 
             <Entry x:Name="KundeEntry" Placeholder="Kunde" />
-            <Entry x:Name="GeraetEntry" Placeholder="Gerät" />
+            <Entry x:Name="GeraetNameEntry" Placeholder="Gerätname" />
             <Entry x:Name="HerstellerEntry" Placeholder="Hersteller" />
             <Entry x:Name="ModellEntry" Placeholder="Modell" />
-            <Entry x:Name="GeraeteNrEntry" Placeholder="Gerätenummer" />
+            <Entry x:Name="GeraetNrEntry" Placeholder="Gerätenummer" />
+
+            <Label Text="Geliefert am:" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <DatePicker x:Name="GeliefertEntry" Format="dd.MM.yyyy"/>
+            
             <Entry x:Name="KommentarEntry" Placeholder="Kommentar" />
+            <Entry x:Name="WoAktuellEntry" Placeholder="Wo aktuell?" />
+
+            <Label Text="Abholdatum:" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <DatePicker x:Name="AbholdatumEntry" Format="dd.MM.yyyy" />
+            
+            <Entry x:Name="ExBesitzerEntry" Placeholder="Ex-Besitzer" />
+            <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="An Kunde Zurückgeschickt?"/>
+
 
             <Button Text="Hinzufügen"
                     BackgroundColor="#0078D7"

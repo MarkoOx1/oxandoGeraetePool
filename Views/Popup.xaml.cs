@@ -10,25 +10,26 @@ public partial class Popup : CommunityToolkit.Maui.Views.Popup
         InitializeComponent();
     }
 
-    private void OnHinzufuegenClicked(object sender, EventArgs e)
+    private async void OnHinzufuegenClicked(object sender, EventArgs e)
     {
         var neuesGeraet = new Geraet
         {
             Kunde = KundeEntry.Text,
-            Name = GeraetEntry.Text,
+            GeraetName = GeraetNameEntry.Text,
             Hersteller = HerstellerEntry.Text,
             Modell = ModellEntry.Text,
-            GeraeteNummer = GeraeteNrEntry.Text,
-            Geliefert = GeliefertEntry.Text,
+            GeraetNr = GeraetNrEntry.Text,
+            Geliefert = GeliefertEntry.Date,
             Kommentar = KommentarEntry.Text,
             WoAktuell = WoAktuellEntry.Text,
-            Abholdatum = AbholdatumEntry.Text,
+            Abholdatum = AbholdatumEntry.Date,
             ExBesitzer = ExBesitzerEntry.Text,
             AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text
         };
 
         Close(neuesGeraet);
     }
+
 
     private void OnAbbrechenClicked(object sender, EventArgs e)
     {
