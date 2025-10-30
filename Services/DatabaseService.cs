@@ -1,10 +1,24 @@
 ﻿using oxandoGeraetePool.Models;
 
-namespace oxandoGeraetePool.Services;
-
-public class DatabaseService
+namespace oxandoGeraetePool.Services
 {
-    private readonly List<Geraet> _geraete = new();
+    public class DatabaseService
+    {
+        private readonly SQLiteAsyncConnection _database;
+
+        public string DatabasePath = @"C:\Users\i0152\OneDrive - oxando GmbH\Geräte App\Database\geraete.db3";
+
+        public DatabaseService()
+        {
+            var dbPath = DatabasePath;
+
+            var folder = Path.GetDirectoryName(dbPath);
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
+            _database = new SQLiteAsyncConnection(dbPath);
+            _database.CreateTableAsync<Geraet>().Wait();
+        }
 
     public Task<List<Geraet>> GetGeraeteAsync()
     {
