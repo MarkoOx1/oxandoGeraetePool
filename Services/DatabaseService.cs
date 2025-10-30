@@ -10,9 +10,16 @@ namespace oxandoGeraetePool.Services
     {
         private readonly SQLiteAsyncConnection _database;
 
+        public string DatabasePath = @"C:\Users\i0152\OneDrive - oxando GmbH\Geräte App\Database\geraete.db3";
+
         public DatabaseService()
         {
-            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "geraete.db3");
+            var dbPath = DatabasePath;
+
+            var folder = Path.GetDirectoryName(dbPath);
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
             _database = new SQLiteAsyncConnection(dbPath);
             _database.CreateTableAsync<Geraet>().Wait();
         }
