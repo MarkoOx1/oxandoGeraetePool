@@ -16,4 +16,10 @@ public class DatabaseService
         _geraete.Add(geraet);
         return Task.CompletedTask;
     }
+    public Task DeleteGeraetAsync(Geraet geraet)
+    {
+        _geraete.Remove(geraet);
+        return Task.CompletedTask;
+    }
+
 }
