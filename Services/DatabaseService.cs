@@ -34,5 +34,9 @@ namespace oxandoGeraetePool.Services
         {
             return _database.DeleteAsync(item);
         }
+        public async Task<int> AddGeraetAsync(Geraet geraet)
+        { 
+            return await _database.InsertAsync(geraet);
+        }
     }
 }

@@ -19,5 +19,6 @@ namespace oxandoGeraetePool.Models
         public DateTime? Abholdatum { get; set; }
         public string ExBesitzer { get; set; }
         public DateTime? KundeZurückgeschickt { get; set; }
+
     }
 }

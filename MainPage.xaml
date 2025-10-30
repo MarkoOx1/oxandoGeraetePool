@@ -99,10 +99,10 @@
                               ColumnSpacing="5"
                               BackgroundColor="White">
                             <Label Text="{Binding Kunde}" />
-                            <Label Grid.Column="1" Text="{Binding GeraetName}" />
+                            <Label Grid.Column="1" Text="{Binding Gerät}" />
                             <Label Grid.Column="2" Text="{Binding Hersteller}" />
                             <Label Grid.Column="3" Text="{Binding Modell}" />
-                            <Label Grid.Column="4" Text="{Binding GeraetNr}" />
+                            <Label Grid.Column="4" Text="{Binding GerätNR}" />
                             <Label Grid.Column="5" Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" />
                             <Label Grid.Column="6" Text="{Binding Kommentar}" />
                             <Label Grid.Column="7" Text="{Binding WoAktuell}" />
