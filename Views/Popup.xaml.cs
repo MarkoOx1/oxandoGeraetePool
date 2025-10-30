@@ -19,7 +19,12 @@ public partial class Popup : CommunityToolkit.Maui.Views.Popup
             Hersteller = HerstellerEntry.Text,
             Modell = ModellEntry.Text,
             GeraeteNummer = GeraeteNrEntry.Text,
-            Kommentar = KommentarEntry.Text
+            Geliefert = GeliefertEntry.Text,
+            Kommentar = KommentarEntry.Text,
+            WoAktuell = WoAktuellEntry.Text,
+            Abholdatum = AbholdatumEntry.Text,
+            ExBesitzer = ExBesitzerEntry.Text,
+            AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text
         };
 
         Close(neuesGeraet);

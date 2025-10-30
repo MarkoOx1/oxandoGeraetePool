@@ -27,6 +27,27 @@
                 <!-- Spacer -->
                 <BoxView Grid.Column="1"
                          BackgroundColor="Transparent"/>
+        <Button Text="➕ Hinzufügen"
+                Clicked="OnHinzufuegenClicked"
+                BackgroundColor="#0078D7"
+                TextColor="White"
+                FontAttributes="Bold"/>
+
+        <CollectionView x:Name="_geraeteCollection" ItemsSource="{Binding}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="4" Padding="8" BorderColor="#ccc">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Kunde}" FontAttributes="Bold" />
+                            <Label Text="{Binding Name}" />
+                            <Label Text="{Binding Hersteller}" />
+                            <Label Text="{Binding Modell}" />
+                            <Label Text="{Binding GeraeteNummer}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
                 <!-- Other buttons on the right -->
                 <Button Grid.Column="2"
