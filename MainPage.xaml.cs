@@ -65,5 +65,23 @@ public partial class MainPage : ContentPage
             await DisplayAlert("Verändern", "Verändern wird bald verfügbar sein.", "OK");
         }
 
+    private async Task LadeGeraeteAsync()
+    {
+        var geraeteAusDb = await _database.GetGeraeteAsync();
+        _geraete.Clear();
+        foreach (var g in geraeteAusDb)
+            _geraete.Add(g);
+    }
+
+    private async void OnHinzufuegenClicked(object sender, EventArgs e)
+    {
+        var popup = new Popup();
+        var neuesGeraet = await this.ShowPopupAsync(popup) as Geraet;
+
+        if (neuesGeraet != null)
+        {
+            await _database.AddGeraetAsync(neuesGeraet);
+            _geraete.Add(neuesGeraet);
+        }
     }
 }
