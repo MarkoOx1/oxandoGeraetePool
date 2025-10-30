@@ -8,7 +8,7 @@ namespace oxandoGeraetePool;
 public partial class MainPage : ContentPage
 {
     private readonly DatabaseService _database;
-    private ObservableCollection<Geraet> Geraete;
+    public ObservableCollection<Geraet> Geraete;
 
     public MainPage()
     {
@@ -52,11 +52,36 @@ public partial class MainPage : ContentPage
         {
             await DisplayAlert("Filtern", "Filteroptionen werden bald hinzugefügt.", "OK");
         }
-        private async void OnDeleteClicked(object sender, EventArgs e)
+
+
+    private async void OnDeleteSelectedClicked(object sender, EventArgs e)
+    {
+        // Copy to a new list because we'll modify the collection inside the loop
+        var selected = GeraeteList.SelectedItems.Cast<Geraet>().ToList();
+        if (!selected.Any())
         {
-            await DisplayAlert("Delete", "Deletefunktion wird bald verfügbar sein.", "OK");
+            await DisplayAlert("Info", "Bitte wähle mindestens ein Gerät aus.", "OK");
+            return;
         }
-        private async void OnVeraendernClicked(object sender, EventArgs e)
+
+        bool confirm = await DisplayAlert("Löschen", $"Willst du die {selected.Count} ausgewählten Geräte wirklich löschen?", "Ja", "Nein");
+        if (!confirm) return;
+
+        foreach (var g in selected)
+        {
+            await _database.DeleteGeraetAsync(g);  // Delete from database
+            Geraete.Remove(g);                     // Remove from ObservableCollection
+        }
+
+        // Clear selection
+        GeraeteList.SelectedItems.Clear();
+    }
+
+
+
+
+
+    private async void OnVeraendernClicked(object sender, EventArgs e)
         {
             await DisplayAlert("Verändern", "Verändern wird bald verfügbar sein.", "OK");
         }
