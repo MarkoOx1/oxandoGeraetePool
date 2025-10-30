@@ -4,116 +4,130 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="oxandoGeraetePool.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="30,0" Spacing="20">
+    <VerticalStackLayout Padding="30,0" Spacing="20">
 
-            <!-- Toolbar Row -->
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto"
-      Padding="20,0"
-                  >
+        <!-- Toolbar Row -->
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" Padding="20,0">
 
-                <!-- Suchen button on the left -->
-                <Button Grid.Column="0"
-            Text="🔍"
-            BackgroundColor="White"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="6"
-            Padding="15"
-            BorderColor="#005A9E"
-            BorderWidth="2"
-            Clicked="OnSuchenClicked"/>
+            <!-- Suchen button on the left -->
+            <Button Grid.Column="0"
+                    Text="🔍"
+                    BackgroundColor="White"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="6"
+                    Padding="15"
+                    BorderColor="#005A9E"
+                    BorderWidth="2"
+                    Clicked="OnSuchenClicked"/>
 
-                <!-- Spacer -->
-                <BoxView Grid.Column="1"
-                         BackgroundColor="Transparent"/>
+            <!-- Spacer -->
+            <BoxView Grid.Column="1" BackgroundColor="Transparent"/>
 
-                <!-- Other buttons on the right -->
-                <Button Grid.Column="2"
-            Text="Add"
-            BackgroundColor="#0078D7"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="6"
-            Padding="15"
-            Clicked="OnAddClicked"/>
+            <!-- Other buttons on the right -->
+            <Button Grid.Column="2"
+                    Text="Add"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="6"
+                    Padding="15"
+                    Clicked="OnAddClicked"/>
+            
+            <Button Grid.Column="3"
+                 Text="Delete"
+                 BackgroundColor="Red"
+                 TextColor="White"
+                 FontAttributes="Bold"
+                 CornerRadius="6"
+                 Padding="15"
+                 Clicked="OnDeleteSelectedClicked"/>
 
-                <Button Grid.Column="3"
-            Text="Delete"
-            BackgroundColor="#D83B01"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="6"
-            Padding="15"
-            Clicked="OnDeleteClicked"/>
-
-                
-                <Button Grid.Column="4"
-            Text="Filtern"
-            BackgroundColor="#107C10"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="6"
-            Padding="15"
-            Clicked="OnFilternClicked"/>
+            <Button Grid.Column="4"
+                    Text="Filtern"
+                    BackgroundColor="#107C10"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="6"
+                    Padding="15"
+                    Clicked="OnFilternClicked"/>
 
             <Button Grid.Column="5"
-            Text="Verändern"
-            BackgroundColor="#EAA300"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="6"
-            Padding="15"
-            Clicked="OnVeraendernClicked"/>
-            
-            </Grid>
+                    Text="Verändern"
+                    BackgroundColor="#EAA300"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="6"
+                    Padding="15"
+                    Clicked="OnVeraendernClicked"/>
 
-            <!-- Header Row -->
-            <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
-                  Padding="10"
-                  ColumnSpacing="5"
-                  BackgroundColor="#0078D7"
-                  Margin="0">
+        </Grid>
 
-                <Label Text="Kunde" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="1" Text="Gerät" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="2" Text="Hersteller" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="3" Text="Modell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="4" Text="Gerät Nr." TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="5" Text="Geliefert" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="6" Text="Kommentar" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="7" Text="Wo aktuell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="8" Text="Abholdatum" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="9" Text="Ex Besitzer" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" Padding="9"/>
-                <Label Grid.Column="10" Text="An Kunde zurückgeschickt" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16" />
-            </Grid>
+        <!-- Header Row -->
+        <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
+              Padding="10"
+              ColumnSpacing="5"
+              BackgroundColor="#0078D7">
 
-            <!-- Data Rows -->
-            <CollectionView x:Name="GeraeteList"
-                            ItemsSource="{Binding Geraete}"
-                            SelectionMode="None">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
-                              Padding="10"
-                              ColumnSpacing="5"
-                              BackgroundColor="Grey">
-                            <Label Text="{Binding Kunde}" />
-                            <Label Grid.Column="1" Text="{Binding GeraetName}" />
-                            <Label Grid.Column="2" Text="{Binding Hersteller}" />
-                            <Label Grid.Column="3" Text="{Binding Modell}" />
-                            <Label Grid.Column="4" Text="{Binding GeraetNr}" />
-                            <Label Grid.Column="5" Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" />
-                            <Label Grid.Column="6" Text="{Binding Kommentar}" />
-                            <Label Grid.Column="7" Text="{Binding WoAktuell}" />
-                            <Label Grid.Column="8" Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" />
-                            <Label Grid.Column="9" Text="{Binding ExBesitzer}" />
-                            <Label Grid.Column="10" Text="{Binding AnKundeZurueckgeschickt}" />
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+            <Label Text="Kunde" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="1" Text="Gerät" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="2" Text="Hersteller" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="3" Text="Modell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="4" Text="Gerät Nr." TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="5" Text="Geliefert" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="6" Text="Kommentar" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="7" Text="Wo aktuell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="8" Text="Abholdatum" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="9" Text="Ex Besitzer" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+            <Label Grid.Column="10" Text="An Kunde zurückgeschickt" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
+        </Grid>
 
-        </VerticalStackLayout>
-    </ScrollView>
+        <!-- Data Rows -->
+        <CollectionView x:Name="GeraeteList"
+                ItemsSource="{Binding Geraete}"
+                        SelectionMode="Multiple"
+                        SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*"  
+                     Padding="10"
+                     ColumnSpacing="5"
+                     BackgroundColor="White"
+                     VerticalOptions="Center">
+
+                        <!-- Existing Labels -->
+                        <Label Text="{Binding Kunde}" Grid.Column="0" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Geraet}" Grid.Column="1" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Hersteller}" Grid.Column="2" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Modell}" Grid.Column="3" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding GeraetNr}" Grid.Column="4" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Kommentar}" Grid.Column="6" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding WoAktuell}" Grid.Column="7" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding ExBesitzer}" Grid.Column="9" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding KundeZurueckgeschickt}" Grid.Column="10" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                       
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="White"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#D9EAF7"/>
+                                        <!-- light blue -->
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                       </VisualStateManager.VisualStateGroups>
+                   
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
 </ContentPage>
