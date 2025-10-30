@@ -1,7 +1,10 @@
-﻿namespace oxandoGeraetePool.Models;
+﻿using SQLite;
+
+namespace oxandoGeraetePool.Models;
 
 public class Geraet
 {
+    [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
     public string Kunde { get; set; }
     public string GeraetName { get; set; }

@@ -98,7 +98,7 @@
 
                         <!-- Existing Labels -->
                         <Label Text="{Binding Kunde}" Grid.Column="0" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Geraet}" Grid.Column="1" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding GeraetName}" Grid.Column="1" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                         <Label Text="{Binding Hersteller}" Grid.Column="2" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                         <Label Text="{Binding Modell}" Grid.Column="3" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                         <Label Text="{Binding GeraetNr}" Grid.Column="4" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
