@@ -8,47 +8,65 @@
         <VerticalStackLayout Padding="30,0" Spacing="20">
 
             <!-- Toolbar Row -->
-            <HorizontalStackLayout Spacing="10"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Start"
-                                   Padding="20,0,0,0"
-                                   >
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto"
+      Padding="20,0"
+                  >
 
-                <Button Text="Add"
-                        BackgroundColor="#0078D7"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="6"
-                        />
+                <!-- Suchen button on the left -->
+                <Button Grid.Column="0"
+            Text="🔍"
+            BackgroundColor="White"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="6"
+            Padding="15"
+            BorderColor="#005A9E"
+            BorderWidth="2"
+            Clicked="OnSuchenClicked"/>
 
-                <Button Text="Delete"
-                        BackgroundColor="#D83B01"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="6"
-                        />
+                <!-- Spacer -->
+                <BoxView Grid.Column="1"
+                         BackgroundColor="Transparent"/>
 
-                <Button Text="Filtern"
-                        BackgroundColor="#107C10"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="6"
-                        />
+                <!-- Other buttons on the right -->
+                <Button Grid.Column="2"
+            Text="Add"
+            BackgroundColor="#0078D7"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="6"
+            Padding="15"
+            Clicked="OnAddClicked"/>
 
-                <Button Text="Suchen"
-                        BackgroundColor="#005A9E"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="6"
-                        />
+                <Button Grid.Column="3"
+            Text="Delete"
+            BackgroundColor="#D83B01"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="6"
+            Padding="15"
+            Clicked="OnDeleteClicked"/>
 
-                <Button Text="Verändern"
-                        BackgroundColor="#EAA300"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="6"
-                        />
-            </HorizontalStackLayout>
+                
+                <Button Grid.Column="4"
+            Text="Filtern"
+            BackgroundColor="#107C10"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="6"
+            Padding="15"
+            Clicked="OnFilternClicked"/>
+
+            <Button Grid.Column="5"
+            Text="Verändern"
+            BackgroundColor="#EAA300"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="6"
+            Padding="15"
+            Clicked="OnVeraendernClicked"/>
+            
+            </Grid>
 
             <!-- Header Row -->
             <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
