@@ -8,7 +8,7 @@ namespace oxandoGeraetePool;
 public partial class MainPage : ContentPage
 {
     private readonly DatabaseService _database;
-    private ObservableCollection<Geraet> Geraete;
+    public ObservableCollection<Geraet> Geraete;
 
     public MainPage()
     {

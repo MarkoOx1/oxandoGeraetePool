@@ -1,4 +1,8 @@
-﻿using oxandoGeraetePool.Models;
+﻿using SQLite;
+using oxandoGeraetePool.Models;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace oxandoGeraetePool.Services
 {
@@ -6,28 +10,37 @@ namespace oxandoGeraetePool.Services
     {
         private readonly SQLiteAsyncConnection _database;
 
-        public string DatabasePath = @"C:\Users\i0152\OneDrive - oxando GmbH\Geräte App\Database\geraete.db3";
+        // Vollständiger Pfad inklusive Dateiname
+        public string DatabasePath = @"C:\Users\i0152\OneDrive\GeraeteApp\Database\geraete.db3";
 
         public DatabaseService()
         {
-            var dbPath = DatabasePath;
-
-            var folder = Path.GetDirectoryName(dbPath);
+            var folder = Path.GetDirectoryName(DatabasePath);
             if (!Directory.Exists(folder))
                 Directory.CreateDirectory(folder);
 
-            _database = new SQLiteAsyncConnection(dbPath);
+            _database = new SQLiteAsyncConnection(DatabasePath);
             _database.CreateTableAsync<Geraet>().Wait();
         }
 
-    public Task<List<Geraet>> GetGeraeteAsync()
-    {
-        return Task.FromResult(_geraete);
-    }
+        public Task<List<Geraet>> GetGeraeteAsync()
+        {
+            return _database.Table<Geraet>().ToListAsync();
+        }
 
-    public Task AddGeraetAsync(Geraet geraet)
-    {
-        _geraete.Add(geraet);
-        return Task.CompletedTask;
+        public Task AddGeraetAsync(Geraet geraet)
+        {
+            return _database.InsertAsync(geraet);
+        }
+
+        public Task DeleteGeraetAsync(Geraet geraet)
+        {
+            return _database.DeleteAsync(geraet);
+        }
+
+        public Task UpdateGeraetAsync(Geraet geraet)
+        {
+            return _database.UpdateAsync(geraet);
+        }
     }
 }

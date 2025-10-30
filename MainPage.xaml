@@ -97,7 +97,7 @@
                         <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
                               Padding="10"
                               ColumnSpacing="5"
-                              BackgroundColor="White">
+                              BackgroundColor="Grey">
                             <Label Text="{Binding Kunde}" />
                             <Label Grid.Column="1" Text="{Binding GeraetName}" />
                             <Label Grid.Column="2" Text="{Binding Hersteller}" />
