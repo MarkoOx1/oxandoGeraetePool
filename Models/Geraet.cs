@@ -18,4 +18,6 @@ public class Geraet
     public DateTime Abholdatum { get; set; } 
     public string ExBesitzer { get; set; }
     public string AnKundeZurueckgeschickt { get; set; }
+
+    public bool IsIntern { get; set; }
 }

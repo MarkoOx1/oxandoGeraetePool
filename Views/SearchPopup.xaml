@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup 
+    x:Class="oxandoGeraetePool.Views.SearchPopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <Frame
+        BackgroundColor="White"
+        CornerRadius="20"
+        Padding="25"
+        HasShadow="True"
+        WidthRequest="400"
+        HeightRequest="550"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="20">
+
+                <Label Text="🔍 Geräte suchen" 
+                       FontAttributes="Bold" 
+                       FontSize="24" 
+                       HorizontalOptions="Center"/>
+
+                <!-- Entries wrapped in Frames -->
+                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
+                    <Entry x:Name="KundeEntry" Placeholder="Kunde" BackgroundColor="Transparent" HeightRequest="35"/>
+                </Frame>
+
+                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
+                    <Entry x:Name="GeraetEntry" Placeholder="Gerät" BackgroundColor="Transparent" HeightRequest="35"/>
+                </Frame>
+
+                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
+                    <Entry x:Name="GeraetNrEntry" Placeholder="Gerätenummer" BackgroundColor="Transparent" HeightRequest="35"/>
+                </Frame>
+
+                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
+                    <Entry x:Name="ModellEntry" Placeholder="Modell" BackgroundColor="Transparent" HeightRequest="35"/>
+                </Frame>
+
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- Intern -->
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Start">
+                        <Label Text="Intern" VerticalOptions="Center"/>
+                        <CheckBox x:Name="InternCheckBox" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Extern -->
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Start">
+                        <Label Text="Extern" VerticalOptions="Center"/>
+                        <CheckBox x:Name="ExternCheckBox" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+
+
+
+                <!-- Buttons -->
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Button Text="Suchen"
+                            BackgroundColor="#0078D7"
+                            TextColor="White"
+                            CornerRadius="10"
+                            WidthRequest="120"
+                            HeightRequest="45"
+                            Clicked="OnSearchClicked"/>
+                    <Button Text="Abbrechen"
+                            BackgroundColor="Gray"
+                            TextColor="White"
+                            CornerRadius="10"
+                            WidthRequest="120"
+                            HeightRequest="45"
+                            Clicked="OnCancelClicked"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Frame>
+</toolkit:Popup>
