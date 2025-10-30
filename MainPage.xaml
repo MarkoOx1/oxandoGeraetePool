@@ -93,7 +93,7 @@
                     <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*"  
                      Padding="10"
                      ColumnSpacing="5"
-                     BackgroundColor="White"
+                     BackgroundColor="Gray"
                      VerticalOptions="Center">
 
                         <!-- Existing Labels -->

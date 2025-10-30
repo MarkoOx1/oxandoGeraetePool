@@ -43,10 +43,5 @@ namespace oxandoGeraetePool.Services
             return _database.UpdateAsync(geraet);
         }
     }
-    public Task DeleteGeraetAsync(Geraet geraet)
-    {
-        _geraete.Remove(geraet);
-        return Task.CompletedTask;
-    }
-
+   
 }
