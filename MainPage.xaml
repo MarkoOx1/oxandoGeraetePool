@@ -33,7 +33,6 @@
                     CornerRadius="6"
                     Padding="15"
                     Clicked="OnAddClicked"/>
-            
             <Button Grid.Column="3"
                  Text="Delete"
                  BackgroundColor="Red"
@@ -108,7 +107,6 @@
                         <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                         <Label Text="{Binding ExBesitzer}" Grid.Column="9" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                         <Label Text="{Binding KundeZurueckgeschickt}" Grid.Column="10" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                       
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup Name="CommonStates">
                                 <VisualState Name="Normal">
@@ -123,8 +121,7 @@
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
-                       </VisualStateManager.VisualStateGroups>
-                   
+                        </VisualStateManager.VisualStateGroups>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
