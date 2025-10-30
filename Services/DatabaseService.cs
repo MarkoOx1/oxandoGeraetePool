@@ -11,7 +11,7 @@ namespace oxandoGeraetePool.Services
         private readonly SQLiteAsyncConnection _database;
 
         // Vollständiger Pfad inklusive Dateiname
-        public string DatabasePath = @"C:\Users\i0152\OneDrive\GeraeteApp\Database\geraete.db3";
+        public string DatabasePath = @"\\oxafil001\share\0010_oxando\02_Mobile\03_Entwicklung\oxando Geräte Pool\geraete.db3";
 
         public DatabaseService()
         {
