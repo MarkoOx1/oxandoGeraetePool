@@ -61,7 +61,7 @@ namespace oxandoGeraetePool
         // ✅ ADD BUTTON — adds new item
         private async void OnAddClicked(object sender, EventArgs e)
         {
-            var popup = new Popup();
+            var popup = new GeraetPopup();
             var neuesGeraet = await this.ShowPopupAsync(popup) as Geraet;
 
             if (neuesGeraet != null)
@@ -92,9 +92,25 @@ namespace oxandoGeraetePool
             GeraeteList.SelectedItems.Clear();
         }
 
-        private async void OnVeraendernClicked(object sender, EventArgs e)
+        private async void OnEditClicked(object sender, EventArgs e)
         {
-            await DisplayAlert("Verändern", "Verändern wird bald verfügbar sein.", "OK");
+            var ausgewaehlt = GeraeteList.SelectedItems.Cast<Geraet>().FirstOrDefault();
+            if (ausgewaehlt == null)
+            {
+                await DisplayAlert("Hinweis", "Bitte wähle ein Gerät aus, das du bearbeiten möchtest.", "OK");
+                return;
+            }
+
+            var popup = new GeraetPopup(ausgewaehlt);
+            var bearbeitetesGeraet = await this.ShowPopupAsync(popup) as Geraet;
+
+
+            if (bearbeitetesGeraet != null)
+            {
+                await _database.UpdateGeraetAsync(bearbeitetesGeraet);
+
+                await LadeGeraeteAsync();
+            }
         }
     }
 }

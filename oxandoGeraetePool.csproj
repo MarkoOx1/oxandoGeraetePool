@@ -67,13 +67,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="Views\Popup.xaml.cs">
-	    <DependentUpon>Popup.xaml</DependentUpon>
+	  <Compile Update="Views\GeraetPopup.xaml.cs">
+	    <DependentUpon>GeraetPopup.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Views\Popup.xaml">
+	  <MauiXaml Update="Views\GeraetPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\SearchPopup.xaml">
