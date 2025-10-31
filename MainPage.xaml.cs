@@ -61,37 +61,15 @@ namespace oxandoGeraetePool
         // ✅ ADD BUTTON — adds new item
         private async void OnAddClicked(object sender, EventArgs e)
         {
-            string kunde = await DisplayPromptAsync("Neues Gerät", "Kundenname:");
-            if (string.IsNullOrWhiteSpace(kunde)) return;
+            var popup = new Popup();
+            var neuesGeraet = await this.ShowPopupAsync(popup) as Geraet;
 
-            string geraet = await DisplayPromptAsync("Neues Gerät", "Gerätetyp:");
-            if (string.IsNullOrWhiteSpace(geraet)) return;
-
-            string hersteller = await DisplayPromptAsync("Neues Gerät", "Hersteller:");
-            string modell = await DisplayPromptAsync("Neues Gerät", "Modell:");
-            string geraetNr = await DisplayPromptAsync("Neues Gerät", "Gerätenummer:");
-            string kommentar = await DisplayPromptAsync("Neues Gerät", "Kommentar:");
-            string woAktuell = await DisplayPromptAsync("Neues Gerät", "Wo aktuell:");
-            string exBesitzer = await DisplayPromptAsync("Neues Gerät", "Ex-Besitzer:");
-
-            var neuesGeraet = new Geraet
+            if (neuesGeraet != null)
             {
-                Kunde = kunde,
-                GeraetName = geraet,
-                Hersteller = hersteller,
-                Modell = modell,
-                GeraetNr = geraetNr,
-                Kommentar = kommentar,
-                WoAktuell = woAktuell,
-                ExBesitzer = exBesitzer,
-                Geliefert = DateTime.Now
-            };
-
-            await _database.AddGeraetAsync(neuesGeraet);
-            Geraete.Add(neuesGeraet);
-            await DisplayAlert("Erfolg", "Gerät wurde hinzugefügt!", "OK");
+                await _database.AddGeraetAsync(neuesGeraet);
+                Geraete.Add(neuesGeraet);
+            }
         }
-
         // ✅ DELETE BUTTON — deletes selected items
         private async void OnDeleteSelectedClicked(object sender, EventArgs e)
         {
