@@ -42,16 +42,8 @@
                  Padding="15"
                  Clicked="OnDeleteSelectedClicked"/>
 
+           
             <Button Grid.Column="4"
-                    Text="Filtern"
-                    BackgroundColor="#107C10"
-                    TextColor="White"
-                    FontAttributes="Bold"
-                    CornerRadius="6"
-                    Padding="15"
-                    Clicked="OnFilternClicked"/>
-
-            <Button Grid.Column="5"
                     Text="Verändern"
                     BackgroundColor="#EAA300"
                     TextColor="White"
