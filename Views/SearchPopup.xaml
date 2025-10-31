@@ -5,75 +5,124 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
 
+    <ContentPage.Resources>
+        <!-- Corporate Colors -->
+        <Color x:Key="Grun">#94C11F</Color>
+        <Color x:Key="Himbeere">#B71559</Color>
+        <Color x:Key="Dunkelgrau">#6e6e6d</Color>
+        <Color x:Key="Hellgrau">#aeadad</Color>
+        <Color x:Key="Weiss">#FFFFFF</Color>
+        <Color x:Key="TextDark">#222222</Color>
+        <Color x:Key="TextGray">#555555</Color>
+        <Color x:Key="BorderGray">#D0D7DE</Color>
+        <Color x:Key="BgLightGray">#F6F8FA</Color>
+        <Color x:Key="BgCheckbox">#FAFAFA</Color>
+    </ContentPage.Resources>
+
     <Frame
-        BackgroundColor="White"
-        CornerRadius="20"
-        Padding="25"
+        BackgroundColor="{StaticResource Weiss}"
+        Padding="22"
         HasShadow="True"
-        WidthRequest="400"
-        HeightRequest="550"
+        WidthRequest="380"
+        HeightRequest="680"
+        CornerRadius="16"
         HorizontalOptions="Center"
         VerticalOptions="Center">
 
         <ScrollView>
             <VerticalStackLayout Spacing="20">
 
-                <Label Text="🔍 Geräte suchen" 
-                       FontAttributes="Bold" 
-                       FontSize="24" 
-                       HorizontalOptions="Center"/>
+                <!-- ===== TITLE ===== -->
+                <Label Text="🔍 Geräte suchen"
+                       FontAttributes="Bold"
+                       FontSize="23"
+                       TextColor="{StaticResource TextDark}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
 
-                <!-- Entries wrapped in Frames -->
-                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
-                    <Entry x:Name="KundeEntry" Placeholder="Kunde" BackgroundColor="Transparent" HeightRequest="35"/>
-                </Frame>
+                <BoxView HeightRequest="1" Color="{StaticResource Hellgrau}" Margin="0,0,0,8"/>
 
-                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
-                    <Entry x:Name="GeraetEntry" Placeholder="Gerät" BackgroundColor="Transparent" HeightRequest="35"/>
-                </Frame>
+                <!-- ===== INPUT FIELDS ===== -->
+                <VerticalStackLayout Spacing="13">
 
-                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
-                    <Entry x:Name="GeraetNrEntry" Placeholder="Gerätenummer" BackgroundColor="Transparent" HeightRequest="35"/>
-                </Frame>
+                    <!-- Kunde -->
+                    <VerticalStackLayout>
+                        <Label Text="Kunde" FontSize="13" TextColor="{StaticResource TextGray}" Margin="5,0,0,4"/>
+                        <Frame BackgroundColor="{StaticResource BgLightGray}" CornerRadius="9" Padding="9" HasShadow="False" BorderColor="{StaticResource BorderGray}">
+                            <Entry x:Name="KundeEntry" Placeholder="z. B. Max Mustermann" BackgroundColor="Transparent" FontSize="14"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                <Frame BackgroundColor="#F3F3F3" CornerRadius="10" Padding="10" HasShadow="False">
-                    <Entry x:Name="ModellEntry" Placeholder="Modell" BackgroundColor="Transparent" HeightRequest="35"/>
-                </Frame>
+                    <!-- Gerät -->
+                    <VerticalStackLayout>
+                        <Label Text="Gerät" FontSize="13" TextColor="{StaticResource TextGray}" Margin="5,0,0,4"/>
+                        <Frame BackgroundColor="{StaticResource BgLightGray}" CornerRadius="9" Padding="9" HasShadow="False" BorderColor="{StaticResource BorderGray}">
+                            <Entry x:Name="GeraetEntry" Placeholder="z. B. Laptop, Drucker…" BackgroundColor="Transparent" FontSize="14"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                <VerticalStackLayout Spacing="10">
+                    <!-- Gerätenummer -->
+                    <VerticalStackLayout>
+                        <Label Text="Gerätenummer" FontSize="13" TextColor="{StaticResource TextGray}" Margin="5,0,0,4"/>
+                        <Frame BackgroundColor="{StaticResource BgLightGray}" CornerRadius="9" Padding="9" HasShadow="False" BorderColor="{StaticResource BorderGray}">
+                            <Entry x:Name="GeraetNrEntry" Placeholder="z. B. 12345-ABC" BackgroundColor="Transparent" FontSize="14"/>
+                        </Frame>
+                    </VerticalStackLayout>
 
-                    <!-- Intern -->
-                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Start">
-                        <Label Text="Intern" VerticalOptions="Center"/>
-                        <CheckBox x:Name="InternCheckBox" VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-
-                    <!-- Extern -->
-                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center" HorizontalOptions="Start">
-                        <Label Text="Extern" VerticalOptions="Center"/>
-                        <CheckBox x:Name="ExternCheckBox" VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-
+                    <!-- Modell -->
+                    <VerticalStackLayout>
+                        <Label Text="Modell" FontSize="13" TextColor="{StaticResource TextGray}" Margin="5,0,0,4"/>
+                        <Frame BackgroundColor="{StaticResource BgLightGray}" CornerRadius="9" Padding="9" HasShadow="False" BorderColor="{StaticResource BorderGray}">
+                            <Entry x:Name="ModellEntry" Placeholder="z. B. ThinkPad X1" BackgroundColor="Transparent" FontSize="14"/>
+                        </Frame>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
 
+                <!-- ===== CHECKBOXES ===== -->
+                <Frame BackgroundColor="{StaticResource BgCheckbox}" CornerRadius="10" Padding="12" HasShadow="False" BorderColor="{StaticResource BorderGray}">
+                    <VerticalStackLayout Spacing="10">
 
+                        <Label Text="Kategorie" 
+                               FontAttributes="Bold" 
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"/>
 
+                        <!-- Intern -->
+                        <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
+                            <CheckBox x:Name="InternCheckBox" VerticalOptions="Center" Scale="0.9" Color="{StaticResource Grun}"/>
+                            <Label Text="Intern" VerticalOptions="Center" TextColor="{StaticResource TextDark}" FontSize="14"/>
+                        </HorizontalStackLayout>
 
-                <!-- Buttons -->
-                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <!-- Extern -->
+                        <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
+                            <CheckBox x:Name="ExternCheckBox" VerticalOptions="Center" Scale="0.9" Color="{StaticResource Himbeere}"/>
+                            <Label Text="Extern" VerticalOptions="Center" TextColor="{StaticResource TextDark}" FontSize="14"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- ===== BUTTONS ===== -->
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" Margin="0,8,0,0">
+
                     <Button Text="Suchen"
-                            BackgroundColor="#0078D7"
-                            TextColor="White"
-                            CornerRadius="10"
-                            WidthRequest="120"
-                            HeightRequest="45"
+                            BackgroundColor="{StaticResource Grun}"
+                            TextColor="{StaticResource Weiss}"
+                            FontAttributes="Bold"
+                            CornerRadius="9"
+                            WidthRequest="125"
+                            HeightRequest="43"
+                            FontSize="14"
                             Clicked="OnSearchClicked"/>
+
                     <Button Text="Abbrechen"
-                            BackgroundColor="Gray"
-                            TextColor="White"
-                            CornerRadius="10"
-                            WidthRequest="120"
-                            HeightRequest="45"
+                            BackgroundColor="{StaticResource Himbeere}"
+                            TextColor="{StaticResource Weiss}"
+                            FontAttributes="Bold"
+                            CornerRadius="9"
+                            WidthRequest="125"
+                            HeightRequest="43"
+                            FontSize="14"
                             Clicked="OnCancelClicked"/>
                 </HorizontalStackLayout>
 

@@ -1,122 +1,187 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             x:Class="oxandoGeraetePool.MainPage">
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="oxandoGeraetePool.MainPage"
+    BackgroundColor="#FFFFFF"
+    Title="oxando Geräte Pool">
 
-    <VerticalStackLayout Padding="30,0" Spacing="20">
+    <ContentPage.Resources>
+        <!-- Corporate Colors -->
+        <Color x:Key="Grun">#94C11F</Color>
+        <Color x:Key="Himbeere">#B71559</Color>
+        <Color x:Key="Dunkelgrau">#6e6e6d</Color>
+        <Color x:Key="Hellgrau">#aeadad</Color>
+        <Color x:Key="Weiss">#FFFFFF</Color>
 
-        <!-- Toolbar Row -->
-        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" Padding="20,0">
+        <!-- Header Style -->
+        <Style x:Key="HeaderStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Weiss}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="4,6"/>
+        </Style>
 
-            <!-- Suchen button on the left -->
-            <Button Grid.Column="0"
+        <!-- Cell Style -->
+        <Style x:Key="CellStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="4,6"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="20,10" Spacing="20">
+
+        <!-- ===== TOOLBAR ===== -->
+        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Weiss}" HorizontalOptions="FillAndExpand">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                <!-- Search Button -->
+                <Button 
+                    Grid.Column="0"
                     Text="🔍"
-                    BackgroundColor="White"
-                    TextColor="White"
-                    FontAttributes="Bold"
-                    CornerRadius="6"
-                    Padding="15"
-                    BorderColor="#005A9E"
-                    BorderWidth="2"
+                    BackgroundColor="{StaticResource Grun}"
+                    TextColor="{StaticResource Weiss}"
+                    FontSize="18"
+                    CornerRadius="8"
+                    WidthRequest="50"
+                    HeightRequest="50"
                     Clicked="OnSuchenClicked"/>
 
-            <!-- Spacer -->
-            <BoxView Grid.Column="1" BackgroundColor="Transparent"/>
+                <BoxView Grid.Column="1" />
 
-            <!-- Other buttons on the right -->
-            <Button Grid.Column="2"
+                <!-- Add Button -->
+                <Button 
+                    Grid.Column="2"
                     Text="Add"
-                    BackgroundColor="#0078D7"
-                    TextColor="White"
+                    BackgroundColor="{StaticResource Grun}"
+                    TextColor="{StaticResource Weiss}"
                     FontAttributes="Bold"
-                    CornerRadius="6"
-                    Padding="15"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
                     Clicked="OnAddClicked"/>
-            <Button Grid.Column="3"
-                 Text="Delete"
-                 BackgroundColor="Red"
-                 TextColor="White"
-                 FontAttributes="Bold"
-                 CornerRadius="6"
-                 Padding="15"
-                 Clicked="OnDeleteSelectedClicked"/>
 
-           
-            <Button Grid.Column="4"
-                    Text="Verändern"
-                    BackgroundColor="#EAA300"
-                    TextColor="White"
+                <!-- Delete Button -->
+                <Button 
+                    Grid.Column="3"
+                    Text="Delete"
+                    BackgroundColor="{StaticResource Himbeere}"
+                    TextColor="{StaticResource Weiss}"
                     FontAttributes="Bold"
-                    CornerRadius="6"
-                    Padding="15"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
+                    Clicked="OnDeleteSelectedClicked"/>
+
+                <!-- Edit Button -->
+                <Button 
+                    Grid.Column="4"
+                    Text="Edit"
+                    BackgroundColor="{StaticResource Dunkelgrau}"
+                    TextColor="{StaticResource Weiss}"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
                     Clicked="OnVeraendernClicked"/>
+            </Grid>
+        </Frame>
 
-        </Grid>
+        <!-- ===== HEADER ===== -->
+        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <Grid ColumnSpacing="5" Padding="0" HorizontalOptions="FillAndExpand">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                    </Grid.ColumnDefinitions>
 
-        <!-- Header Row -->
-        <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*"
-              Padding="10"
-              ColumnSpacing="5"
-              BackgroundColor="#0078D7">
+                    <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Gerät" Grid.Column="1" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Hersteller" Grid.Column="2" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Modell" Grid.Column="3" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Gerät Nr." Grid.Column="4" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Geliefert" Grid.Column="5" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Kommentar" Grid.Column="6" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Wo aktuell" Grid.Column="7" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Abholdatum" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Ex Besitzer" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Zurückgeschickt" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
+                </Grid>
+            </ScrollView>
+        </Frame>
 
-            <Label Text="Kunde" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="1" Text="Gerät" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="2" Text="Hersteller" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="3" Text="Modell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="4" Text="Gerät Nr." TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="5" Text="Geliefert" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="6" Text="Kommentar" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="7" Text="Wo aktuell" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="8" Text="Abholdatum" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="9" Text="Ex Besitzer" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-            <Label Grid.Column="10" Text="An Kunde zurückgeschickt" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" FontSize="16"/>
-        </Grid>
-
-        <!-- Data Rows -->
-        <CollectionView x:Name="GeraeteList"
+        <!-- ===== DATA LIST ===== -->
+        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Weiss}" HorizontalOptions="FillAndExpand">
+            <CollectionView 
+                x:Name="GeraeteList" 
                 ItemsSource="{Binding Geraete}"
-                        SelectionMode="Multiple"
-                        SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
+                SelectionMode="Multiple"
+                SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*"  
-                     Padding="10"
-                     ColumnSpacing="5"
-                     BackgroundColor="Gray"
-                     VerticalOptions="Center">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="0" ColumnSpacing="5" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
 
-                        <!-- Existing Labels -->
-                        <Label Text="{Binding Kunde}" Grid.Column="0" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding GeraetName}" Grid.Column="1" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Hersteller}" Grid.Column="2" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Modell}" Grid.Column="3" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding GeraetNr}" Grid.Column="4" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Kommentar}" Grid.Column="6" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding WoAktuell}" Grid.Column="7" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding ExBesitzer}" Grid.Column="9" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <Label Text="{Binding KundeZurueckgeschickt}" Grid.Column="10" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
-                        <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup Name="CommonStates">
-                                <VisualState Name="Normal">
-                                    <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="White"/>
-                                    </VisualState.Setters>
-                                </VisualState>
-                                <VisualState Name="Selected">
-                                    <VisualState.Setters>
-                                        <Setter Property="BackgroundColor" Value="#D9EAF7"/>
-                                        <!-- light blue -->
-                                    </VisualState.Setters>
-                                </VisualState>
-                            </VisualStateGroup>
-                        </VisualStateManager.VisualStateGroups>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                            <!-- Bindings -->
+                            <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding KundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" />
+
+                            <!-- Visual States -->
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Weiss}, Dark=#1E1E1E}"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#D9EAF7"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+
     </VerticalStackLayout>
 </ContentPage>

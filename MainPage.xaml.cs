@@ -70,7 +70,6 @@ namespace oxandoGeraetePool
                 Geraete.Add(neuesGeraet);
             }
         }
-
         // ✅ DELETE BUTTON — deletes selected items
         private async void OnDeleteSelectedClicked(object sender, EventArgs e)
         {
