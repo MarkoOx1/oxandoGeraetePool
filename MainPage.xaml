@@ -107,6 +107,8 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <!-- Kategorie column -->
                     </Grid.ColumnDefinitions>
 
                     <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}"/>
@@ -120,6 +122,7 @@
                     <Label Text="Abholdatum" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
                     <Label Text="Ex Besitzer" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
                     <Label Text="Zurückgeschickt" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
+                    <Label Text="Kategorie" Grid.Column="11" Style="{StaticResource HeaderStyle}" BackgroundColor="{StaticResource Grun}"/>
                 </Grid>
             </ScrollView>
         </Frame>
@@ -147,6 +150,8 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                                <!-- Kategorie column -->
                             </Grid.ColumnDefinitions>
 
                             <!-- Bindings -->
@@ -161,6 +166,7 @@
                             <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" />
                             <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" />
                             <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" />
+                            <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Grun}" FontAttributes="Bold"/>
 
                             <!-- Visual States -->
                             <VisualStateManager.VisualStateGroups>
