@@ -114,11 +114,6 @@ namespace oxandoGeraetePool
             GeraeteList.SelectedItems.Clear();
         }
 
-        private async void OnFilternClicked(object sender, EventArgs e)
-        {
-            await DisplayAlert("Filtern", "Filteroptionen werden bald hinzugefügt.", "OK");
-        }
-
         private async void OnVeraendernClicked(object sender, EventArgs e)
         {
             await DisplayAlert("Verändern", "Verändern wird bald verfügbar sein.", "OK");
