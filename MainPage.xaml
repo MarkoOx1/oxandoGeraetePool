@@ -52,14 +52,15 @@
                     Padding="15"
                     Clicked="OnFilternClicked"/>
 
-            <Button Grid.Column="5"
-                    Text="Verändern"
-                    BackgroundColor="#EAA300"
+            <Button Grid.Column="6"
+                    Text="Ändern"
+                    BackgroundColor="#FF8C00"
                     TextColor="White"
                     FontAttributes="Bold"
                     CornerRadius="6"
                     Padding="15"
-                    Clicked="OnVeraendernClicked"/>
+                    Clicked="OnEditClicked"/>
+
 
         </Grid>
 

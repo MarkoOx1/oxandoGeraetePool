@@ -32,7 +32,7 @@
             <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="An Kunde Zurückgeschickt?"/>
 
 
-            <Button Text="Hinzufügen"
+            <Button Text="Speichern"
                     BackgroundColor="#0078D7"
                     TextColor="White"
                     Clicked="OnHinzufuegenClicked"/>

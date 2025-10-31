@@ -81,8 +81,28 @@ public partial class MainPage : ContentPage
 
 
 
-    private async void OnVeraendernClicked(object sender, EventArgs e)
+    private async void OnEditClicked(object sender, EventArgs e)
+    {
+        // Prüfen, ob ein Gerät ausgewählt ist
+        var ausgewaehlt = GeraeteList.SelectedItems.Cast<Geraet>().FirstOrDefault();
+        if (ausgewaehlt == null)
         {
-            await DisplayAlert("Verändern", "Verändern wird bald verfügbar sein.", "OK");
+            await DisplayAlert("Hinweis", "Bitte wähle ein Gerät aus, das du bearbeiten möchtest.", "OK");
+            return;
         }
+
+        // Popup mit Gerät öffnen
+        var popup = new Popup(ausgewaehlt);
+        var bearbeitetesGeraet = await this.ShowPopupAsync(popup) as Geraet;
+
+        if (bearbeitetesGeraet != null)
+        {
+            // In Datenbank aktualisieren
+            await _database.UpdateGeraetAsync(bearbeitetesGeraet);
+
+            // Liste neu laden
+            await LadeGeraeteAsync();
+        }
+    }
+
 }
