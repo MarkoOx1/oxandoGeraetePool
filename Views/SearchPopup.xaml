@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
 
-    <ContentPage.Resources>
+    <toolkit:Popup.Resources>
         <!-- Corporate Colors -->
         <Color x:Key="Grun">#94C11F</Color>
         <Color x:Key="Himbeere">#B71559</Color>
@@ -17,7 +17,7 @@
         <Color x:Key="BorderGray">#D0D7DE</Color>
         <Color x:Key="BgLightGray">#F6F8FA</Color>
         <Color x:Key="BgCheckbox">#FAFAFA</Color>
-    </ContentPage.Resources>
+    </toolkit:Popup.Resources>
 
     <Frame
         BackgroundColor="{StaticResource Weiss}"
