@@ -25,6 +25,7 @@ public partial class GeraetPopup : Popup
         TitelLabel.Text = "Gerät bearbeiten";
         SpeichernButton.Text = "Speichern";
 
+        // Fill entries
         KundeEntry.Text = geraetZumBearbeiten.Kunde;
         GeraetNameEntry.Text = geraetZumBearbeiten.GeraetName;
         HerstellerEntry.Text = geraetZumBearbeiten.Hersteller;
@@ -36,17 +37,23 @@ public partial class GeraetPopup : Popup
         AbholdatumEntry.Date = geraetZumBearbeiten.Abholdatum;
         ExBesitzerEntry.Text = geraetZumBearbeiten.ExBesitzer;
         AnKundeZurueckgeschicktEntry.Text = geraetZumBearbeiten.AnKundeZurueckgeschickt;
+
+        // Set Kategorie radio buttons
+        InternRadio.IsChecked = geraetZumBearbeiten.IsIntern;
+        ExternRadio.IsChecked = !geraetZumBearbeiten.IsIntern;
     }
 
-    // ? Abbrechen-Button
+    // Abbrechen-Button
     private void OnAbbrechenClicked(object sender, EventArgs e)
     {
         Close(null);
     }
 
-    // ?? Hinzufügen- oder Speichern-Button
+    // Hinzufügen- oder Speichern-Button
     private void OnAddClicked(object sender, EventArgs e)
     {
+        bool isIntern = InternRadio.IsChecked;
+
         if (_istBearbeitung && _bearbeitetesGeraet != null)
         {
             // Gerät aktualisieren
@@ -61,6 +68,7 @@ public partial class GeraetPopup : Popup
             _bearbeitetesGeraet.Abholdatum = AbholdatumEntry.Date;
             _bearbeitetesGeraet.ExBesitzer = ExBesitzerEntry.Text;
             _bearbeitetesGeraet.AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text;
+            _bearbeitetesGeraet.IsIntern = isIntern;
 
             Close(_bearbeitetesGeraet);
         }
@@ -79,7 +87,8 @@ public partial class GeraetPopup : Popup
                 WoAktuell = WoAktuellEntry.Text,
                 Abholdatum = AbholdatumEntry.Date,
                 ExBesitzer = ExBesitzerEntry.Text,
-                AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text
+                AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text,
+                IsIntern = isIntern
             };
 
             Close(neuesGeraet);

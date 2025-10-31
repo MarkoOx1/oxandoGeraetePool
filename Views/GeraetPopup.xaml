@@ -32,6 +32,13 @@
             <Entry x:Name="ExBesitzerEntry" Placeholder="Ex-Besitzer" />
             <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="An Kunde Zurückgeschickt?"/>
 
+            <!-- ===== Intern/Extern Selection ===== -->
+            <Label Text="Kategorie" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <HorizontalStackLayout Spacing="10">
+                <RadioButton x:Name="InternRadio" Content="Intern" GroupName="KategorieGroup"/>
+                <RadioButton x:Name="ExternRadio" Content="Extern" GroupName="KategorieGroup"/>
+            </HorizontalStackLayout>
+
             <Button x:Name="SpeichernButton"
                     Text="Speichern"
                     BackgroundColor="#0078D7"

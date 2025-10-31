@@ -20,4 +20,6 @@ public class Geraet
     public string AnKundeZurueckgeschickt { get; set; }
 
     public bool IsIntern { get; set; }
+    public string KategorieText => IsIntern ? "Intern" : "Extern";
+
 }
