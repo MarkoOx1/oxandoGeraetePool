@@ -111,11 +111,11 @@
                         <!-- Kategorie column -->
                     </Grid.ColumnDefinitions>
 
-                    <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}"/>
-                    <Label Text="Gerät" Grid.Column="1" Style="{StaticResource HeaderStyle}" />
-                    <Label Text="Hersteller" Grid.Column="2" Style="{StaticResource HeaderStyle}"/>
-                    <Label Text="Modell" Grid.Column="3" Style="{StaticResource HeaderStyle}"/>
-                    <Label Text="Gerät Nr." Grid.Column="4" Style="{StaticResource HeaderStyle}"/>
+                    <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                    <Label Text="Gerät" Grid.Column="1" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                    <Label Text="Hersteller" Grid.Column="2" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                    <Label Text="Modell" Grid.Column="3" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
+                    <Label Text="Gerät Nr." Grid.Column="4" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
                     <Label Text="Geliefert" Grid.Column="5" Style="{StaticResource HeaderStyle}"/>
                     <Label Text="Kommentar" Grid.Column="6" Style="{StaticResource HeaderStyle}" />
                     <Label Text="Wo aktuell" Grid.Column="7" Style="{StaticResource HeaderStyle}" />
