@@ -89,7 +89,7 @@
 
                         <!-- Intern -->
                         <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
-                            <CheckBox x:Name="InternCheckBox" VerticalOptions="Center" Scale="0.9" Color="{StaticResource Grun}"/>
+                            <CheckBox x:Name="InternCheckBox" VerticalOptions="Center" Scale="0.9" Color="#2E2E2E"/>
                             <Label Text="Intern" VerticalOptions="Center" TextColor="{StaticResource TextDark}" FontSize="14"/>
                         </HorizontalStackLayout>
 

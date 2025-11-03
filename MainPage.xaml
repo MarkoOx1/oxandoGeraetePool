@@ -1,12 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+    
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:oxandoGeraetePool.Converters"
     x:Class="oxandoGeraetePool.MainPage"
-    BackgroundColor="#FFFFFF"
+    BackgroundColor="#E8E8E8"
     Title="oxando Geräte Pool">
 
     <ContentPage.Resources>
+        <converters:InternExternColorConverter x:Key="InternExternColorConverter"/>
         <!-- Corporate Colors -->
         <Color x:Key="Grun">#94C11F</Color>
         <Color x:Key="Himbeere">#B71559</Color>
@@ -37,7 +40,7 @@
     <VerticalStackLayout Padding="20,10" Spacing="20">
 
         <!-- ===== TOOLBAR ===== -->
-        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Weiss}" HorizontalOptions="FillAndExpand">
+        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="#E8E8E8" HorizontalOptions="FillAndExpand">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
                 <!-- Search Button -->
                 <Button 
@@ -56,7 +59,7 @@
                 <!-- Add Button -->
                 <Button 
                     Grid.Column="2"
-                    Text="Add"
+                    Text="➕"
                     BackgroundColor="{StaticResource Grun}"
                     TextColor="{StaticResource Weiss}"
                     FontAttributes="Bold"
@@ -68,7 +71,7 @@
                 <!-- Delete Button -->
                 <Button 
                     Grid.Column="3"
-                    Text="Delete"
+                    Text="🗑️"
                     BackgroundColor="{StaticResource Himbeere}"
                     TextColor="{StaticResource Weiss}"
                     FontAttributes="Bold"
@@ -80,7 +83,7 @@
                 <!-- Edit Button -->
                 <Button 
                     Grid.Column="4"
-                    Text="Ändern"
+                    Text="✏️"
                     BackgroundColor="{StaticResource Dunkelgrau}"
                     TextColor="{StaticResource Weiss}"
                     FontAttributes="Bold"
@@ -122,13 +125,13 @@
                     <Label Text="Abholdatum" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
                     <Label Text="Ex Besitzer" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
                     <Label Text="Zurückgeschickt" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
-                    <Label Text="Kategorie" Grid.Column="11" Style="{StaticResource HeaderStyle}" BackgroundColor="{StaticResource Grun}"/>
+                    <Label Text="Kategorie" Grid.Column="11" Style="{StaticResource HeaderStyle}"/>
                 </Grid>
             </ScrollView>
         </Frame>
 
         <!-- ===== DATA LIST ===== -->
-        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Weiss}" HorizontalOptions="FillAndExpand">
+        <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
             <CollectionView 
                 x:Name="GeraeteList" 
                 ItemsSource="{Binding Geraete}"
@@ -137,7 +140,7 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Grid Padding="0" ColumnSpacing="5" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                        <Grid BackgroundColor="#93C572">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
@@ -155,18 +158,18 @@
                             </Grid.ColumnDefinitions>
 
                             <!-- Bindings -->
-                            <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" />
-                            <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Grun}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
+                            <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" BackgroundColor="{StaticResource Grun}"/>
 
                             <!-- Visual States -->
                             <VisualStateManager.VisualStateGroups>
