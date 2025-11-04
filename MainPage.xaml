@@ -136,57 +136,62 @@
                 x:Name="GeraeteList" 
                 ItemsSource="{Binding Geraete}"
                 SelectionMode="Multiple"
-                SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
+                SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}"
+                >
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Grid BackgroundColor="#93C572">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="2*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="2*" />
-                                <ColumnDefinition Width="*" />
-                                <!-- Kategorie column -->
-                            </Grid.ColumnDefinitions>
+                        
+                            <Grid BackgroundColor="{StaticResource Grun}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <!-- Kategorie column -->
+                                </Grid.ColumnDefinitions>
 
-                            <!-- Bindings -->
-                            <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" BackgroundColor="{StaticResource Grun}"/>
-                            <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" BackgroundColor="{StaticResource Grun}"/>
+                                <!-- Bindings -->
+                                <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
+                                <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
+                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
 
-                            <!-- Visual States -->
-                            <VisualStateManager.VisualStateGroups>
-                                <VisualStateGroup Name="CommonStates">
-                                    <VisualState Name="Normal">
-                                        <VisualState.Setters>
-                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Weiss}, Dark=#1E1E1E}"/>
-                                        </VisualState.Setters>
-                                    </VisualState>
-                                    <VisualState Name="Selected">
-                                        <VisualState.Setters>
-                                            <Setter Property="BackgroundColor" Value="#D9EAF7"/>
-                                        </VisualState.Setters>
-                                    </VisualState>
-                                </VisualStateGroup>
-                            </VisualStateManager.VisualStateGroups>
-                        </Grid>
+                                <!-- Visual States -->
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal">
+                                            <VisualState.Setters>
+                                                <!-- Grid behält normale Farbe -->
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Grun}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#6E9B15"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                            </Grid>
+                        
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
