@@ -156,6 +156,7 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="*" />
+                                    
                                     <!-- Kategorie column -->
                                 </Grid.ColumnDefinitions>
 
