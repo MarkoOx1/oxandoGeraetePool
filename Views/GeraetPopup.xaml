@@ -1,53 +1,151 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <toolkit:Popup 
+    x:Class="oxandoGeraetePool.GeraetPopup"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-    x:Class="oxandoGeraetePool.GeraetPopup">
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="10">
+    <toolkit:Popup.Resources>
+        <!-- Corporate Colors -->
+        <Color x:Key="Grun">#94C11F</Color>
+        <Color x:Key="Himbeere">#B71559</Color>
+        <Color x:Key="Dunkelgrau">#6e6e6d</Color>
+        <Color x:Key="Hellgrau">#aeadad</Color>
+        <Color x:Key="Weiss">#FFFFFF</Color>
 
-            <Label x:Name="TitelLabel"
-                   Text="Neues Gerät hinzufügen" 
-                   FontAttributes="Bold" 
-                   FontSize="18" 
-                   HorizontalOptions="Center" />
+        <!-- Shared Styles -->
+        <Style x:Key="LabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor" Value="#333"/>
+            <Setter Property="Margin" Value="5,2,0,4"/>
+        </Style>
 
-            <Entry x:Name="KundeEntry" Placeholder="Kunde" />
-            <Entry x:Name="GeraetNameEntry" Placeholder="Gerätname" />
-            <Entry x:Name="HerstellerEntry" Placeholder="Hersteller" />
-            <Entry x:Name="ModellEntry" Placeholder="Modell" />
-            <Entry x:Name="GeraetNrEntry" Placeholder="Gerätenummer" />
+        <Style x:Key="EntryFrameStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#F6F8FA"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderColor" Value="#D0D7DE"/>
+            <Setter Property="HasShadow" Value="False"/>
+        </Style>
 
-            <Label Text="Geliefert am:" FontAttributes="Bold" Margin="0,10,0,0"/>
-            <DatePicker x:Name="GeliefertEntry" Format="dd.MM.yyyy"/>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Grun}"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HeightRequest" Value="45"/>
+        </Style>
 
-            <Entry x:Name="KommentarEntry" Placeholder="Kommentar" />
-            <Entry x:Name="WoAktuellEntry" Placeholder="Wo aktuell?" />
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Himbeere}"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HeightRequest" Value="45"/>
+        </Style>
+    </toolkit:Popup.Resources>
 
-            <Label Text="Abholdatum:" FontAttributes="Bold" Margin="0,10,0,0"/>
-            <DatePicker x:Name="AbholdatumEntry" Format="dd.MM.yyyy" />
+    <Frame
+        BackgroundColor="{StaticResource Weiss}"
+        Padding="25"
+        CornerRadius="15"
+        HasShadow="True"
+        WidthRequest="400"
+        HeightRequest="700"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
 
-            <Entry x:Name="ExBesitzerEntry" Placeholder="Ex-Besitzer" />
-            <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="An Kunde Zurückgeschickt?"/>
+        <ScrollView>
+            <VerticalStackLayout Spacing="14">
 
-            <!-- ===== Intern/Extern Selection ===== -->
-            <Label Text="Kategorie" FontAttributes="Bold" Margin="0,10,0,0"/>
-            <HorizontalStackLayout Spacing="10">
-                <RadioButton x:Name="InternRadio" Content="Intern" GroupName="KategorieGroup"/>
-                <RadioButton x:Name="ExternRadio" Content="Extern" GroupName="KategorieGroup"/>
-            </HorizontalStackLayout>
+                <!-- ===== Title Bar ===== -->
+                <Frame x:Name="TitelFrame"
+                    BorderColor="#94C11f"
+                    BackgroundColor="White"
+                    CornerRadius="10"
+                    Padding="10,6"
+                    HasShadow="False"
+                    HorizontalOptions="Center"
+                    Margin="0,10">
+                    <Label x:Name="TitelLabel"
+                           Text="Neues Gerät hinzufügen"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#94C11F"
+                           HorizontalOptions="Center"/>
 
-            <Button x:Name="SpeichernButton"
-                    Text="Speichern"
-                    BackgroundColor="#0078D7"
-                    TextColor="White"
-                    Clicked="OnAddClicked"/>
+                </Frame>
 
-            <Button Text="Abbrechen" 
-                    Clicked="OnAbbrechenClicked"/>
+                <!-- ===== Input Fields ===== -->
+                <VerticalStackLayout Spacing="10">
 
-        </VerticalStackLayout>
-    </ScrollView>
+                    <Label Text="Kunde" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="KundeEntry" Placeholder="z. B. Max Mustermann" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Gerät" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="GeraetNameEntry" Placeholder="z. B. Laptop" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Hersteller" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="HerstellerEntry" Placeholder="z. B. Lenovo" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Modell" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="ModellEntry" Placeholder="z. B. ThinkPad X1" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Gerätenummer" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="GeraetNrEntry" Placeholder="z. B. 12345-ABC" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Geliefert am:" Style="{StaticResource LabelStyle}"/>
+                    <DatePicker x:Name="GeliefertEntry" Format="dd.MM.yyyy"/>
+
+                    <Label Text="Kommentar" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="KommentarEntry" Placeholder="Bemerkung..." BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Wo aktuell?" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="WoAktuellEntry" Placeholder="z. B. Büro München" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="Abholdatum:" Style="{StaticResource LabelStyle}"/>
+                    <DatePicker x:Name="AbholdatumEntry" Format="dd.MM.yyyy"/>
+
+                    <Label Text="Ex-Besitzer" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="ExBesitzerEntry" Placeholder="Vorheriger Besitzer" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <Label Text="An Kunde zurückgeschickt?" Style="{StaticResource LabelStyle}"/>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="Ja / Nein" BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- Kategorie -->
+                    <Label Text="Kategorie" FontAttributes="Bold" Margin="0,10,0,0"/>
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <RadioButton x:Name="InternRadio" Content="Intern" GroupName="KategorieGroup" />
+                        <RadioButton x:Name="ExternRadio" Content="Extern" GroupName="KategorieGroup" />
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+                <!-- ===== Buttons ===== -->
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center" Margin="0,15,0,0">
+                    <Button x:Name="SpeichernButton" Text="Speichern" Style="{StaticResource PrimaryButtonStyle}" WidthRequest="130" Clicked="OnAddClicked"/>
+                    <Button Text="Abbrechen" Style="{StaticResource SecondaryButtonStyle}" WidthRequest="130" Clicked="OnAbbrechenClicked"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Frame>
 </toolkit:Popup>

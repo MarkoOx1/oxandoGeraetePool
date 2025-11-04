@@ -23,6 +23,8 @@ public partial class GeraetPopup : Popup
         _bearbeitetesGeraet = geraetZumBearbeiten;
 
         TitelLabel.Text = "Gerät bearbeiten";
+        TitelLabel.TextColor = Color.FromArgb("#B71559");
+        TitelFrame.BorderColor = Color.FromArgb("#B71559");
         SpeichernButton.Text = "Speichern";
 
         // Fill entries
