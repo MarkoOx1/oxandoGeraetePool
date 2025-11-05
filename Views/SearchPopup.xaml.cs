@@ -17,8 +17,6 @@ public partial class SearchPopup
             Geraet = GeraetEntry.Text,
             GeraetNr = GeraetNrEntry.Text,
             Modell = ModellEntry.Text,
-            Intern = InternCheckBox.IsChecked,
-            Extern = ExternCheckBox.IsChecked
         };
 
         Close(filters); 
