@@ -1,8 +1,9 @@
 ﻿using CommunityToolkit.Maui;
+using oxandoGeraetePool.Services;
 
 namespace oxandoGeraetePool;
 
-public static class MauiProgram
+public static partial class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
@@ -17,6 +18,21 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        return builder.Build();
+
+        PlatformRegistration.RegisterPlatformServices(builder.Services);
+
+
+        var app = builder.Build();
+
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<IDatabaseService>();
+        db.InitializeAsync().GetAwaiter().GetResult();
+
+        return app;
     }
 }
+
+
+
+
+

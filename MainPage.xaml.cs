@@ -11,13 +11,13 @@ namespace oxandoGeraetePool
 {
     public partial class MainPage : ContentPage
     {
-        private readonly DatabaseService _database;
+        private readonly IDatabaseService _database;
         public ObservableCollection<Geraet> Geraete { get; set; }
 
         public MainPage()
         {
             InitializeComponent();
-            _database = new DatabaseService();
+            //_database = new DatabaseService();
             Geraete = new ObservableCollection<Geraet>();
             GeraeteList.ItemsSource = Geraete;
             BindingContext = this;

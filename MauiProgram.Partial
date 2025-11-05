@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace oxandoGeraetePool
+{
+   public static partial class PlatformRegistration
+    {
+        public static partial void RegisterPlatformServices(IServiceCollection services);
+    }
+
+}
