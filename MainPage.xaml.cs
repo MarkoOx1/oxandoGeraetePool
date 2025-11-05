@@ -37,7 +37,7 @@ namespace oxandoGeraetePool
                 Geraete.Add(g);
         }
 
-        // ✅ SEARCH BUTTON — opens popup with filter fields
+        //  Search Button
         private async void OnSuchenClicked(object sender, EventArgs e)
         {
             var popup = new SearchPopup();
@@ -58,7 +58,7 @@ namespace oxandoGeraetePool
             GeraeteList.ItemsSource = gefilterteListe;
         }
 
-        // ✅ ADD BUTTON — adds new item
+        // Add Button
         private async void OnAddClicked(object sender, EventArgs e)
         {
             var popup = new GeraetPopup();
@@ -70,7 +70,7 @@ namespace oxandoGeraetePool
                 Geraete.Add(neuesGeraet);
             }
         }
-        // ✅ DELETE BUTTON — deletes selected items
+        //Delete Button
         private async void OnDeleteSelectedClicked(object sender, EventArgs e)
         {
             var selected = GeraeteList.SelectedItems.Cast<Geraet>().ToList();

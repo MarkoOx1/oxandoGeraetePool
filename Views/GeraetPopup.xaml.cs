@@ -27,7 +27,7 @@ public partial class GeraetPopup : Popup
         TitelFrame.BorderColor = Color.FromArgb("#B71559");
         SpeichernButton.Text = "Speichern";
 
-        // Fill entries
+        // Entries
         KundeEntry.Text = geraetZumBearbeiten.Kunde;
         GeraetNameEntry.Text = geraetZumBearbeiten.GeraetName;
         HerstellerEntry.Text = geraetZumBearbeiten.Hersteller;
