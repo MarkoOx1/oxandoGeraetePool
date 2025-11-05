@@ -41,7 +41,7 @@
 
         <!-- ===== TOOLBAR ===== -->
         <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="#E8E8E8" HorizontalOptions="FillAndExpand">
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
                 <!-- Search Button -->
                 <Button 
                     Grid.Column="0"
@@ -54,11 +54,24 @@
                     HeightRequest="50"
                     Clicked="OnSuchenClicked"/>
 
-                <BoxView Grid.Column="1" />
+                <!-- Refresh Button -->
+                <Button
+                    Grid.Column="1"
+                    Text="🔄"
+                    BackgroundColor="#CBA0FF"
+                    TextColor="{StaticResource Weiss}"
+                    FontSize="18"
+                    CornerRadius="8"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    Clicked="OnRefreshClicked"
+                    />
+
+                <BoxView Grid.Column="2" />
 
                 <!-- Add Button -->
                 <Button 
-                    Grid.Column="2"
+                    Grid.Column="3"
                     Text="➕"
                     BackgroundColor="{StaticResource Grun}"
                     TextColor="{StaticResource Weiss}"
@@ -70,7 +83,7 @@
 
                 <!-- Delete Button -->
                 <Button 
-                    Grid.Column="3"
+                    Grid.Column="4"
                     Text="🗑️"
                     BackgroundColor="{StaticResource Himbeere}"
                     TextColor="{StaticResource Weiss}"
@@ -82,7 +95,7 @@
 
                 <!-- Edit Button -->
                 <Button 
-                    Grid.Column="4"
+                    Grid.Column="5"
                     Text="✏️"
                     BackgroundColor="{StaticResource Dunkelgrau}"
                     TextColor="{StaticResource Weiss}"

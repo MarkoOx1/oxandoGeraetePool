@@ -37,26 +37,31 @@ namespace oxandoGeraetePool
                 Geraete.Add(g);
         }
 
-        //  Search Button
         private async void OnSuchenClicked(object sender, EventArgs e)
         {
             var popup = new SearchPopup();
             var result = await this.ShowPopupAsync(popup);
-
-            if (result is null)
-                return;
+            if (result is null) return;
 
             var filters = (dynamic)result;
 
-            var gefilterteListe = Geraete.Where(g =>
-                (string.IsNullOrWhiteSpace(filters.Kunde) || g.Kunde.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.Geraet) || g.GeraetName.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.GeraetNr) || g.GeraetNr.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.Modell) || g.Modell.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase)) &&
-                ((filters.Intern && g.IsIntern) || (filters.Extern && !g.IsIntern) || (!filters.Intern && !filters.Extern))
-            ).ToList(); ;
-            GeraeteList.ItemsSource = gefilterteListe;
+            var allGeraete = await _database.GetGeraeteAsync(); // load everything from DB
+            Geraete.Clear();
+
+            foreach (var g in allGeraete)
+            {
+                bool match =
+                    (string.IsNullOrWhiteSpace(filters.Kunde) || g.Kunde.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase)) &&
+                    (string.IsNullOrWhiteSpace(filters.Geraet) || g.GeraetName.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase)) &&
+                    (string.IsNullOrWhiteSpace(filters.GeraetNr) || g.GeraetNr.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase)) &&
+                    (string.IsNullOrWhiteSpace(filters.Modell) || g.Modell.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase)) &&
+                    ((filters.Intern && g.IsIntern) || (filters.Extern && !g.IsIntern) || (!filters.Intern && !filters.Extern));
+
+                if (match)
+                    Geraete.Add(g);
+            }
         }
+
 
         // Add Button
         private async void OnAddClicked(object sender, EventArgs e)
@@ -91,6 +96,21 @@ namespace oxandoGeraetePool
 
             GeraeteList.SelectedItems.Clear();
         }
+
+        private async void OnRefreshClicked(object sender, EventArgs e)
+        {
+            Geraete.Clear();
+
+            var alleGeraete = await _database.GetGeraeteAsync();
+
+            foreach (var g in alleGeraete)
+            {
+                Geraete.Add(g);
+            }
+            GeraeteList.SelectedItems.Clear();
+        }
+
+
 
         private async void OnEditClicked(object sender, EventArgs e)
         {
