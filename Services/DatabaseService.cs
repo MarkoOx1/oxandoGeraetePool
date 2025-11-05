@@ -10,19 +10,34 @@ namespace oxandoGeraetePool.Services
     {
         private readonly SQLiteAsyncConnection _database;
 
-        // Vollständiger Pfad inklusive Dateiname
-        public string DatabasePath = @"\\oxafil001\share\0010_oxando\02_Mobile\03_Entwicklung\oxando Geräte Pool\geraete.db3";
+        // Name der Datenbank im Raw-Ordner
+        private const string DatabaseFileName = "geraete.db3";
 
         public DatabaseService()
         {
-            var folder = Path.GetDirectoryName(DatabasePath);
-            if (!Directory.Exists(folder))
-                Directory.CreateDirectory(folder);
+            // Pfad, wo die App die DB speichern wird
+            string databasePath = Path.Combine(FileSystem.AppDataDirectory, DatabaseFileName);
 
-            _database = new SQLiteAsyncConnection(DatabasePath);
+            // Kopiere die DB aus Resources/Raw, falls sie noch nicht existiert
+            if (!File.Exists(databasePath))
+            {
+                CopyDatabaseFromRawAssets(databasePath).Wait();
+            }
+
+            // SQLite-Verbindung erstellen
+            _database = new SQLiteAsyncConnection(databasePath);
             _database.CreateTableAsync<Geraet>().Wait();
         }
 
+        private async Task CopyDatabaseFromRawAssets(string destinationPath)
+        {
+            // Die Datei wird aus dem Raw-Ordner geladen
+            using var stream = await FileSystem.OpenAppPackageFileAsync(DatabaseFileName);
+            using var newStream = File.Create(destinationPath);
+            await stream.CopyToAsync(newStream);
+        }
+
+        // Methoden zum Arbeiten mit der DB
         public Task<List<Geraet>> GetGeraeteAsync()
         {
             return _database.Table<Geraet>().ToListAsync();
@@ -43,5 +58,4 @@ namespace oxandoGeraetePool.Services
             return _database.UpdateAsync(geraet);
         }
     }
-   
 }
