@@ -21,11 +21,11 @@ public partial class SearchPopup
             Extern = ExternCheckBox.IsChecked
         };
 
-        Close(filters); // pass all filter values back to MainPage
+        Close(filters); 
     }
 
     private void OnCancelClicked(object sender, EventArgs e)
     {
-        Close(null); // ? Close popup without result
+        Close(null); 
     }
 }

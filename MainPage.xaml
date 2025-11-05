@@ -179,7 +179,6 @@
                                     <VisualStateGroup Name="CommonStates">
                                         <VisualState Name="Normal">
                                             <VisualState.Setters>
-                                                <!-- Grid behält normale Farbe -->
                                                 <Setter Property="BackgroundColor" Value="{StaticResource Grun}"/>
                                             </VisualState.Setters>
                                         </VisualState>
