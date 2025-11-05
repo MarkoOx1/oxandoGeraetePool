@@ -69,6 +69,8 @@ namespace oxandoGeraetePool
                 await _database.AddGeraetAsync(neuesGeraet);
                 Geraete.Add(neuesGeraet);
             }
+            await LadeGeraeteAsync();
+
         }
         //Delete Button
         private async void OnDeleteSelectedClicked(object sender, EventArgs e)
@@ -90,6 +92,7 @@ namespace oxandoGeraetePool
             }
 
             GeraeteList.SelectedItems.Clear();
+            await LadeGeraeteAsync();
         }
 
         private async void OnEditClicked(object sender, EventArgs e)
