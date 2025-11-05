@@ -78,30 +78,6 @@
                     </VerticalStackLayout>
                 </VerticalStackLayout>
 
-                <!-- ===== CHECKBOXES ===== -->
-                <Frame BackgroundColor="{StaticResource BgCheckbox}" CornerRadius="10" Padding="12" HasShadow="False" BorderColor="{StaticResource BorderGray}">
-                    <VerticalStackLayout Spacing="10">
-
-                        <Label Text="Kategorie" 
-                               FontAttributes="Bold" 
-                               FontSize="14"
-                               TextColor="{StaticResource TextDark}"/>
-
-                        <!-- Intern -->
-                        <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
-                            <CheckBox x:Name="InternCheckBox" VerticalOptions="Center" Scale="0.9" Color="#2E2E2E"/>
-                            <Label Text="Intern" VerticalOptions="Center" TextColor="{StaticResource TextDark}" FontSize="14"/>
-                        </HorizontalStackLayout>
-
-                        <!-- Extern -->
-                        <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
-                            <CheckBox x:Name="ExternCheckBox" VerticalOptions="Center" Scale="0.9" Color="{StaticResource Himbeere}"/>
-                            <Label Text="Extern" VerticalOptions="Center" TextColor="{StaticResource TextDark}" FontSize="14"/>
-                        </HorizontalStackLayout>
-
-                    </VerticalStackLayout>
-                </Frame>
-
                 <!-- ===== BUTTONS ===== -->
                 <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" Margin="0,8,0,0">
 

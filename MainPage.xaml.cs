@@ -135,5 +135,33 @@ namespace oxandoGeraetePool
                 await LadeGeraeteAsync();
             }
         }
+
+        private async void OnHistoryClicked(object sender, EventArgs e)
+        {
+            return;
+        }
+        private void OnFilterChanged(object sender, CheckedChangedEventArgs e)
+        {
+            // If no data yet, do nothing
+            if (Geraete == null || Geraete.Count == 0)
+                return;
+
+            // Get current filter states
+            bool showIntern = InternCheckBox.IsChecked;
+            bool showExtern = ExternCheckBox.IsChecked;
+
+            // Apply filters
+            IEnumerable<Geraet> filteredList = Geraete;
+
+            if (showIntern && !showExtern)
+                filteredList = Geraete.Where(g => g.IsIntern);
+            else if (!showIntern && showExtern)
+                filteredList = Geraete.Where(g => !g.IsIntern);
+            else if (!showIntern && !showExtern)
+                filteredList = Geraete; // both unchecked → show all
+
+            // Update the list
+            GeraeteList.ItemsSource = filteredList.ToList();
+        }
     }
 }
