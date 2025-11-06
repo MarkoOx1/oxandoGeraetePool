@@ -99,18 +99,29 @@ namespace oxandoGeraetePool
 
         private async void OnRefreshClicked(object sender, EventArgs e)
         {
-            Geraete.Clear();
-
-            var alleGeraete = await _database.GetGeraeteAsync();
-
-            foreach (var g in alleGeraete)
+            try
             {
-                Geraete.Add(g);
+                // Reset filter checkboxes
+                InternCheckBox.IsChecked = false;
+                ExternCheckBox.IsChecked = false;
+
+                // Load all data fresh from the database
+                var geraeteAusDb = await _database.GetGeraeteAsync();
+
+                // Clear and re-add all items to the ObservableCollection
+                Geraete.Clear();
+                foreach (var g in geraeteAusDb)
+                    Geraete.Add(g);
+
+                // Reset the CollectionView binding
+                GeraeteList.ItemsSource = Geraete;
+
             }
-            GeraeteList.SelectedItems.Clear();
+            catch (Exception ex)
+            {
+                await DisplayAlert("Fehler", $"Beim Aktualisieren ist ein Fehler aufgetreten:\n{ex.Message}", "OK");
+            }
         }
-
-
 
         private async void OnEditClicked(object sender, EventArgs e)
         {
