@@ -18,7 +18,7 @@
         <VerticalStackLayout Spacing="12">
             <HorizontalStackLayout HorizontalOptions="FillAndExpand" VerticalOptions="Center">
                 <Label Text="📜 Verlauf" FontAttributes="Bold" FontSize="20" HorizontalOptions="StartAndExpand" />
-                <Button Text="Schließen" BackgroundColor="#B71559" TextColor="White" CornerRadius="8" Clicked="OnCloseClicked"/>
+                <Button Text="Schließen" BackgroundColor="#B71559" TextColor="White" CornerRadius="8" Clicked="OnCloseClicked" Margin="40,0,0,0"/>
             </HorizontalStackLayout>
 
             <BoxView HeightRequest="1" Color="#E6E6E6"/>
