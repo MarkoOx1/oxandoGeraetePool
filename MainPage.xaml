@@ -52,7 +52,7 @@
 
                 <!-- ===== TOOLBAR ===== -->
                 <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="Transparent" HorizontalOptions="FillAndExpand">
-                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
 
                         <!-- Search Button -->
                         <Button 
@@ -119,11 +119,11 @@
                             Margin="-80,-1,0,0" />
                         </HorizontalStackLayout>
 
-                        <BoxView Grid.Column="5" />
+                    <BoxView Grid.Column="6"/>
 
-                <!-- Add Button -->
+                    <!-- Add Button -->
                 <Button 
-                    Grid.Column="6"
+                    Grid.Column="7"
                     Text="➕"
                     BackgroundColor="{StaticResource Grun}"
                     TextColor="{StaticResource Weiss}"
@@ -136,7 +136,7 @@
 
                 <!-- Delete Button -->
                 <Button 
-                    Grid.Column="7"
+                    Grid.Column="8"
                     Text="🗑️"
                     BackgroundColor="{StaticResource Himbeere}"
                     TextColor="{StaticResource Weiss}"
@@ -148,7 +148,7 @@
 
                         <!-- Edit Button -->
                         <Button 
-                        Grid.Column="8"
+                        Grid.Column="9"
                         Text="✏️"
                         BackgroundColor="{StaticResource Dunkelgrau}"
                         TextColor="{StaticResource Weiss}"
@@ -160,7 +160,7 @@
 
                     <!-- Export PDF Button -->
                         <Button
-                         Grid.Column="9"
+                         Grid.Column="10"
                          Text="📄"
                          BackgroundColor="#FFA500"
                          TextColor="{StaticResource Weiss}"
@@ -210,50 +210,72 @@
                 </Frame>
 
                 <!-- ===== DATA LIST ===== -->
-                <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
-                    <CollectionView 
-                    x:Name="GeraeteList" 
-                    ItemsSource="{Binding Geraete}"
-                    SelectionMode="Multiple"
-                    SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
+            <!-- ===== DATA LIST ===== -->
+            <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
+                <CollectionView 
+        x:Name="GeraeteList" 
+        ItemsSource="{Binding Geraete}"
+        SelectionMode="Multiple"
+        SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}">
 
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Grid BackgroundColor="{StaticResource Grun}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="2*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="2*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid BackgroundColor="{StaticResource Grun}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                    <!-- Kategorie column -->
+                                </Grid.ColumnDefinitions>
 
-                                    <!-- Bindings -->
-                                    <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
-                                    <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                    <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                    <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
-                                    <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                    <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </Frame>
+                                <!-- Bindings -->
+                                <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
+                                <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
+                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" 
+                           TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
 
-            </VerticalStackLayout>
+                                <!-- Visual States -->
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal">
+                                            <VisualState.Setters>
+                                                <!-- Grid keeps normal color -->
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Grun}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#6E9B15"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>
