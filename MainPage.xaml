@@ -121,17 +121,29 @@
 
                         <BoxView Grid.Column="5" />
 
-                        <!-- Delete Button -->
-                        <Button 
-                        Grid.Column="5"
-                        Text="🗑️"
-                        BackgroundColor="{StaticResource Himbeere}"
-                        TextColor="{StaticResource Weiss}"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="90"
-                        Clicked="OnDeleteSelectedClicked"/>
+                <!-- Add Button -->
+                <Button 
+                    Grid.Column="7"
+                    Text="➕"
+                    BackgroundColor="{StaticResource Grun}"
+                    TextColor="{StaticResource Weiss}"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
+                    Clicked="OnAddClicked"/>
+
+                <!-- Delete Button -->
+                <Button 
+                    Grid.Column="5"
+                    Text="🗑️"
+                    BackgroundColor="{StaticResource Himbeere}"
+                    TextColor="{StaticResource Weiss}"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
+                    Clicked="OnDeleteSelectedClicked"/>
 
                         <!-- Edit Button -->
                         <Button 
