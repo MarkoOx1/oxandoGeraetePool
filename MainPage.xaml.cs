@@ -6,162 +6,172 @@ using System.Collections.ObjectModel;
 using oxandoGeraetePool.Views;
 using System.Linq;
 
+namespace oxandoGeraetePool;
 
-namespace oxandoGeraetePool
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    private readonly DatabaseService _database;
+    public ObservableCollection<Geraet> Geraete { get; set; }
+
+    public MainPage()
     {
-        private readonly DatabaseService _database;
-        public ObservableCollection<Geraet> Geraete { get; set; }
+        InitializeComponent();
+        _database = new DatabaseService();
+        Geraete = new ObservableCollection<Geraet>();
+        GeraeteList.ItemsSource = Geraete;
+        BindingContext = this;
+    }
 
-        public MainPage()
-        {
-            InitializeComponent();
-            _database = new DatabaseService();
-            Geraete = new ObservableCollection<Geraet>();
-            GeraeteList.ItemsSource = Geraete;
-            BindingContext = this;
-        }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await LadeGeraeteAsync();
+    }
 
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
-            await LadeGeraeteAsync();
-        }
+    private async Task LadeGeraeteAsync()
+    {
+        var geraeteAusDb = await _database.GetGeraeteAsync();
+        Geraete.Clear();
+        foreach (var g in geraeteAusDb)
+            Geraete.Add(g);
+    }
 
-        private async Task LadeGeraeteAsync()
+    private async void OnSuchenClicked(object sender, EventArgs e)
+    {
+        var popup = new SearchPopup();
+        var result = await this.ShowPopupAsync(popup);
+        if (result is null) return;
+
+        var filters = (dynamic)result;
+
+        var allGeraete = await _database.GetGeraeteAsync(); 
+        Geraete.Clear();
+
+        foreach (var g in allGeraete)
         {
-            var geraeteAusDb = await _database.GetGeraeteAsync();
-            Geraete.Clear();
-            foreach (var g in geraeteAusDb)
+            bool match =
+                (string.IsNullOrWhiteSpace(filters.Kunde) || g.Kunde.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(filters.Geraet) || g.GeraetName.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(filters.GeraetNr) || g.GeraetNr.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(filters.Modell) || g.Modell.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase)) &&
+                ((filters.Intern && g.IsIntern) || (filters.Extern && !g.IsIntern) || (!filters.Intern && !filters.Extern));
+
+            if (match)
                 Geraete.Add(g);
         }
+    }
 
-        private async void OnSuchenClicked(object sender, EventArgs e)
+    // Add Button
+    private async void OnAddClicked(object sender, EventArgs e)
+    {
+        var popup = new GeraetPopup();
+        var neuesGeraet = await this.ShowPopupAsync(popup) as Geraet;
+
+        if (neuesGeraet != null)
         {
-            var popup = new SearchPopup();
-            var result = await this.ShowPopupAsync(popup);
-            if (result is null) return;
+            await _database.AddGeraetAsync(neuesGeraet);
+            await _database.AddHistoryEntryAsync("Hinzufügen",
+                $"Gerät '{neuesGeraet.GeraetName}' (Nr. {neuesGeraet.GeraetNr}) wurde hinzugefügt.");
+        }
+        await LadeGeraeteAsync();
+    }
 
-            var filters = (dynamic)result;
-
-            var allGeraete = await _database.GetGeraeteAsync(); // load everything from DB
-            Geraete.Clear();
-
-            foreach (var g in allGeraete)
-            {
-                bool match =
-                    (string.IsNullOrWhiteSpace(filters.Kunde) || g.Kunde.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase)) &&
-                    (string.IsNullOrWhiteSpace(filters.Geraet) || g.GeraetName.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase)) &&
-                    (string.IsNullOrWhiteSpace(filters.GeraetNr) || g.GeraetNr.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase)) &&
-                    (string.IsNullOrWhiteSpace(filters.Modell) || g.Modell.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase)) &&
-                    ((filters.Intern && g.IsIntern) || (filters.Extern && !g.IsIntern) || (!filters.Intern && !filters.Extern));
-
-                if (match)
-                    Geraete.Add(g);
-            }
+    // Delete Button
+    private async void OnDeleteSelectedClicked(object sender, EventArgs e)
+    {
+        var selected = GeraeteList.SelectedItems.Cast<Geraet>().ToList();
+        if (!selected.Any())
+        {
+            await DisplayAlert("Info", "Bitte wähle mindestens ein Gerät aus.", "OK");
+            return;
         }
 
+        bool confirm = await DisplayAlert("Löschen", $"Willst du die {selected.Count} ausgewählten Geräte wirklich löschen?", "Ja", "Nein");
+        if (!confirm) return;
 
-        // Add Button
-        private async void OnAddClicked(object sender, EventArgs e)
+        foreach (var g in selected)
         {
-            var popup = new GeraetPopup();
-            var neuesGeraet = await this.ShowPopupAsync(popup) as Geraet;
-
-            if (neuesGeraet != null)
-            {
-                await _database.AddGeraetAsync(neuesGeraet);
-                Geraete.Add(neuesGeraet);
-            }
-            await LadeGeraeteAsync();
-
-        }
-        //Delete Button
-        private async void OnDeleteSelectedClicked(object sender, EventArgs e)
-        {
-            var selected = GeraeteList.SelectedItems.Cast<Geraet>().ToList();
-            if (!selected.Any())
-            {
-                await DisplayAlert("Info", "Bitte wähle mindestens ein Gerät aus.", "OK");
-                return;
-            }
-
-            bool confirm = await DisplayAlert("Löschen", $"Willst du die {selected.Count} ausgewählten Geräte wirklich löschen?", "Ja", "Nein");
-            if (!confirm) return;
-
-            foreach (var g in selected)
-            {
-                await _database.DeleteGeraetAsync(g);
-                Geraete.Remove(g);
-            }
-
-            GeraeteList.SelectedItems.Clear();
-            await LadeGeraeteAsync();
+            await _database.DeleteGeraetAsync(g);
+            await _database.AddHistoryEntryAsync("Löschen",
+                $"Gerät '{g.GeraetName}' (Nr. {g.GeraetNr}) wurde gelöscht.");
         }
 
-        private async void OnRefreshClicked(object sender, EventArgs e)
+        GeraeteList.SelectedItems.Clear();
+        await LadeGeraeteAsync();
+    }
+
+    private async void OnRefreshClicked(object sender, EventArgs e)
+    {
+        Geraete.Clear();
+        var alleGeraete = await _database.GetGeraeteAsync();
+        foreach (var g in alleGeraete)
+            Geraete.Add(g);
+        GeraeteList.SelectedItems.Clear();
+    }
+
+    // Edit Button
+    private async void OnEditClicked(object sender, EventArgs e)
+    {
+        var ausgewaehlt = GeraeteList.SelectedItems.Cast<Geraet>().FirstOrDefault();
+        if (ausgewaehlt == null)
         {
-            Geraete.Clear();
-
-            var alleGeraete = await _database.GetGeraeteAsync();
-
-            foreach (var g in alleGeraete)
-            {
-                Geraete.Add(g);
-            }
-            GeraeteList.SelectedItems.Clear();
+            await DisplayAlert("Hinweis", "Bitte wähle ein Gerät aus, das du bearbeiten möchtest.", "OK");
+            return;
         }
 
+        var popup = new GeraetPopup(ausgewaehlt);
+        var bearbeitetesGeraet = await this.ShowPopupAsync(popup) as Geraet;
 
-
-        private async void OnEditClicked(object sender, EventArgs e)
+        if (bearbeitetesGeraet != null)
         {
-            var ausgewaehlt = GeraeteList.SelectedItems.Cast<Geraet>().FirstOrDefault();
-            if (ausgewaehlt == null)
-            {
-                await DisplayAlert("Hinweis", "Bitte wähle ein Gerät aus, das du bearbeiten möchtest.", "OK");
-                return;
-            }
+            var oldGeraet = (await _database.GetGeraeteAsync())
+                     .FirstOrDefault(g => g.Id == bearbeitetesGeraet.Id);
 
-            var popup = new GeraetPopup(ausgewaehlt);
-            var bearbeitetesGeraet = await this.ShowPopupAsync(popup) as Geraet;
-
-
-            if (bearbeitetesGeraet != null)
+            if (oldGeraet != null)
             {
                 await _database.UpdateGeraetAsync(bearbeitetesGeraet);
 
-                await LadeGeraeteAsync();
+                string beschreibung = _database.GetChangesText(oldGeraet, bearbeitetesGeraet);
+                await _database.AddHistoryEntryAsync("Bearbeiten", beschreibung);
             }
-        }
 
-        private async void OnHistoryClicked(object sender, EventArgs e)
-        {
+
+            await LadeGeraeteAsync();
+        }
+    }
+
+    // History Button
+    private async void OnHistoryClicked(object sender, EventArgs e)
+    {
+        var popup = new Views.HistoryPopup();
+        await this.ShowPopupAsync(popup);
+    }
+
+    private async void OnHistoryClicked_NoPopupExample(object sender, EventArgs e)
+    {
+    }
+
+    private async void OnHistoryClicked_old(object sender, EventArgs e)
+    {
+    }
+
+    private void OnFilterChanged(object sender, CheckedChangedEventArgs e)
+    {
+        if (Geraete == null || Geraete.Count == 0)
             return;
-        }
-        private void OnFilterChanged(object sender, CheckedChangedEventArgs e)
-        {
-            // If no data yet, do nothing
-            if (Geraete == null || Geraete.Count == 0)
-                return;
 
-            // Get current filter states
-            bool showIntern = InternCheckBox.IsChecked;
-            bool showExtern = ExternCheckBox.IsChecked;
+        bool showIntern = InternCheckBox.IsChecked;
+        bool showExtern = ExternCheckBox.IsChecked;
 
-            // Apply filters
-            IEnumerable<Geraet> filteredList = Geraete;
+        IEnumerable<Geraet> filteredList = Geraete;
 
-            if (showIntern && !showExtern)
-                filteredList = Geraete.Where(g => g.IsIntern);
-            else if (!showIntern && showExtern)
-                filteredList = Geraete.Where(g => !g.IsIntern);
-            else if (!showIntern && !showExtern)
-                filteredList = Geraete; // both unchecked → show all
+        if (showIntern && !showExtern)
+            filteredList = Geraete.Where(g => g.IsIntern);
+        else if (!showIntern && showExtern)
+            filteredList = Geraete.Where(g => !g.IsIntern);
+        else if (!showIntern && !showExtern)
+            filteredList = Geraete; 
 
-            // Update the list
-            GeraeteList.ItemsSource = filteredList.ToList();
-        }
+        GeraeteList.ItemsSource = filteredList.ToList();
     }
 }

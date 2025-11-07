@@ -70,10 +70,16 @@
 	  <Compile Update="Views\GeraetPopup.xaml.cs">
 	    <DependentUpon>GeraetPopup.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\HistoryPopup.xaml.cs">
+	    <DependentUpon>HistoryPopup.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="Views\GeraetPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\HistoryPopup.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\SearchPopup.xaml">
