@@ -154,21 +154,19 @@ public partial class MainPage : ContentPage
         var popup = new Views.HistoryPopup();
         await this.ShowPopupAsync(popup);
     }
-    // Export PDF Button clicked
+
+    // PDF 
 
     private async void OnExportPdfClicked(object sender, EventArgs e)
     {
         try
         {
-            // Save PDF to Documents folder
             string pdfPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                 "geraete_export.pdf");
 
-            // Generate PDF
             await PdfService.GeneratePdfAsync(Geraete.ToList(), pdfPath);
 
-            // Open PDF with default system app
             var file = new ReadOnlyFile(pdfPath);
             var request = new OpenFileRequest { File = file };
             await Launcher.OpenAsync(request);

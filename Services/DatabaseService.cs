@@ -114,14 +114,5 @@ namespace oxandoGeraetePool.Services
                 ? string.Join("; ", changes)
                 : "Keine Änderungen erkannt.";
         }
-
-        // Optional: Reinigung alter Einträge (z.B. älter als X Tage)
-        public async Task CleanupOldHistoryAsync(int olderThanDays = 90)
-        {
-            var cutoff = DateTime.Now.AddDays(-olderThanDays);
-            var old = await _database.Table<HistoryEntry>().Where(h => h.Timestamp < cutoff).ToListAsync();
-            foreach (var e in old)
-                await _database.DeleteAsync(e);
-        }
     }
 }

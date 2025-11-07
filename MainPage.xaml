@@ -43,14 +43,10 @@
             Aspect="AspectFill"
             Opacity="0.25"/>
 
-            <!-- Halbtransparentes Overlay für bessere Lesbarkeit -->
-            <BoxView Color="#10000000" />
-            <!-- 50% schwarze Schicht -->
+        <BoxView Color="#10000000" />
 
-            <!-- Dein bisheriger Inhalt -->
             <VerticalStackLayout Padding="20,10" Spacing="20">
 
-                <!-- ===== TOOLBAR ===== -->
                 <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="Transparent" HorizontalOptions="FillAndExpand">
                     <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
 
@@ -158,7 +154,7 @@
                         WidthRequest="90"
                         Clicked="OnEditClicked"/>
 
-                    <!-- Export PDF Button -->
+                    <!-- PDF Button -->
                         <Button
                          Grid.Column="10"
                          Text="📄"
