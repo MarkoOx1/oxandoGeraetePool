@@ -27,7 +27,6 @@ public partial class GeraetPopup : Popup
         TitelFrame.BorderColor = Color.FromArgb("#B71559");
         SpeichernButton.Text = "Speichern";
 
-        // Entries
         KundeEntry.Text = geraetZumBearbeiten.Kunde;
         GeraetNameEntry.Text = geraetZumBearbeiten.GeraetName;
         HerstellerEntry.Text = geraetZumBearbeiten.Hersteller;
@@ -40,7 +39,6 @@ public partial class GeraetPopup : Popup
         ExBesitzerEntry.Text = geraetZumBearbeiten.ExBesitzer;
         AnKundeZurueckgeschicktEntry.Text = geraetZumBearbeiten.AnKundeZurueckgeschickt;
 
-        // Set Kategorie radio buttons
         InternRadio.IsChecked = geraetZumBearbeiten.IsIntern;
         ExternRadio.IsChecked = !geraetZumBearbeiten.IsIntern;
     }
@@ -51,7 +49,7 @@ public partial class GeraetPopup : Popup
         Close(null);
     }
 
-    // Hinzufügen- oder Speichern-Button
+    //Speichern-Button
     private void OnAddClicked(object sender, EventArgs e)
     {
         bool isIntern = InternRadio.IsChecked;
