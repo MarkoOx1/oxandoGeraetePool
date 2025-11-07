@@ -41,7 +41,7 @@
 
         <!-- ===== TOOLBAR ===== -->
         <Frame HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="#E8E8E8" HorizontalOptions="FillAndExpand">
-            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
                 
                 <!-- Search Button -->
                 <Button 
@@ -112,7 +112,7 @@
 
                 <!-- Add Button -->
                 <Button 
-                    Grid.Column="7"
+                    Grid.Column="5"
                     Text="➕"
                     BackgroundColor="{StaticResource Grun}"
                     TextColor="{StaticResource Weiss}"
@@ -124,7 +124,7 @@
 
                 <!-- Delete Button -->
                 <Button 
-                    Grid.Column="5"
+                    Grid.Column="6"
                     Text="🗑️"
                     BackgroundColor="{StaticResource Himbeere}"
                     TextColor="{StaticResource Weiss}"
@@ -136,7 +136,7 @@
 
                 <!-- Edit Button -->
                 <Button 
-                    Grid.Column="6"
+                    Grid.Column="7"
                     Text="✏️"
                     BackgroundColor="{StaticResource Dunkelgrau}"
                     TextColor="{StaticResource Weiss}"
@@ -145,6 +145,18 @@
                     Padding="12,6"
                     WidthRequest="90"
                     Clicked="OnEditClicked"/>
+                <!-- Export PDF Button -->
+                <Button
+                    Grid.Column="8"
+                    Text="📄"
+                    BackgroundColor="#FFA500"
+                    TextColor="{StaticResource Weiss}"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="12,6"
+                    WidthRequest="90"
+                    Clicked="OnExportPdfClicked"/>
+
             </Grid>
         </Frame>
 

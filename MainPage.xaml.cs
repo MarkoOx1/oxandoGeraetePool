@@ -1,10 +1,18 @@
 ﻿using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Views;
+using Microsoft.Maui.ApplicationModel;
 using oxandoGeraetePool.Models;
 using oxandoGeraetePool.Services;
-using CommunityToolkit.Maui.Views;
-using System.Collections.ObjectModel;
 using oxandoGeraetePool.Views;
+using System.Collections.ObjectModel;
 using System.Linq;
+using Microsoft.Maui.Storage;
+using System.IO;
+using System.Diagnostics;
+using Microsoft.Maui.Storage;
+
+
+
 
 namespace oxandoGeraetePool;
 
@@ -146,14 +154,31 @@ public partial class MainPage : ContentPage
         var popup = new Views.HistoryPopup();
         await this.ShowPopupAsync(popup);
     }
+    // Export PDF Button clicked
 
-    private async void OnHistoryClicked_NoPopupExample(object sender, EventArgs e)
+    private async void OnExportPdfClicked(object sender, EventArgs e)
     {
+        try
+        {
+            // Save PDF to Documents folder
+            string pdfPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "geraete_export.pdf");
+
+            // Generate PDF
+            await PdfService.GeneratePdfAsync(Geraete.ToList(), pdfPath);
+
+            // Open PDF with default system app
+            var file = new ReadOnlyFile(pdfPath);
+            var request = new OpenFileRequest { File = file };
+            await Launcher.OpenAsync(request);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Fehler", $"PDF konnte nicht geöffnet werden: {ex.Message}", "OK");
+        }
     }
 
-    private async void OnHistoryClicked_old(object sender, EventArgs e)
-    {
-    }
 
     private void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
