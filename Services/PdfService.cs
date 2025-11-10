@@ -45,12 +45,12 @@ namespace oxandoGeraetePool.Services
                             {
                                 columns.RelativeColumn(3); // Kunde
                                 columns.RelativeColumn(3); // Gerät
-                                columns.RelativeColumn(2); // Hersteller
-                                columns.RelativeColumn(2); // Modell
-                                columns.RelativeColumn(1); // Gerät Nr
-                                columns.RelativeColumn(4); // Kommentar
-                                columns.RelativeColumn(2); // Wo aktuell
-                                columns.RelativeColumn(2); // Ex Besitzer
+                                columns.RelativeColumn(3); // Hersteller
+                                columns.RelativeColumn(3); // Modell
+                                columns.RelativeColumn(3); // Gerät Nr
+                                columns.RelativeColumn(3); // Kommentar
+                                columns.RelativeColumn(3); // Wo aktuell
+                                columns.RelativeColumn(3); // Ex Besitzer
                             });
 
                             // Header row
