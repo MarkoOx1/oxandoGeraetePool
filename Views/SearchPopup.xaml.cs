@@ -17,13 +17,15 @@ public partial class SearchPopup
             Geraet = GeraetEntry.Text,
             GeraetNr = GeraetNrEntry.Text,
             Modell = ModellEntry.Text,
+            Intern = InternCheckBox.IsChecked,
+            Extern = ExternCheckBox.IsChecked
         };
 
-        Close(filters); 
+        Close(filters);
     }
 
     private void OnCancelClicked(object sender, EventArgs e)
     {
-        Close(null); 
+        Close(null);
     }
 }
