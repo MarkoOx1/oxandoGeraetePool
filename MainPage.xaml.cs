@@ -52,16 +52,16 @@ public partial class MainPage : ContentPage
 
         var filters = (dynamic)result;
 
-        var allGeraete = await _database.GetGeraeteAsync(); 
+        var allGeraete = await _database.GetGeraeteAsync();
         Geraete.Clear();
 
         foreach (var g in allGeraete)
         {
             bool match =
-                (string.IsNullOrWhiteSpace(filters.Kunde) || g.Kunde.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.Geraet) || g.GeraetName.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.GeraetNr) || g.GeraetNr.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase)) &&
-                (string.IsNullOrWhiteSpace(filters.Modell) || g.Modell.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase)) &&
+                (string.IsNullOrWhiteSpace(filters.Kunde) || (g.Kunde?.Contains(filters.Kunde, StringComparison.OrdinalIgnoreCase) ?? false)) &&
+                (string.IsNullOrWhiteSpace(filters.Geraet) || (g.GeraetName?.Contains(filters.Geraet, StringComparison.OrdinalIgnoreCase) ?? false)) &&
+                (string.IsNullOrWhiteSpace(filters.GeraetNr) || (g.GeraetNr?.Contains(filters.GeraetNr, StringComparison.OrdinalIgnoreCase) ?? false)) &&
+                (string.IsNullOrWhiteSpace(filters.Modell) || (g.Modell?.Contains(filters.Modell, StringComparison.OrdinalIgnoreCase) ?? false)) &&
                 ((filters.Intern && g.IsIntern) || (filters.Extern && !g.IsIntern) || (!filters.Intern && !filters.Extern));
 
             if (match)
@@ -193,7 +193,7 @@ public partial class MainPage : ContentPage
         else if (!showIntern && showExtern)
             filteredList = Geraete.Where(g => !g.IsIntern);
         else if (!showIntern && !showExtern)
-            filteredList = Geraete; 
+            filteredList = Geraete;
 
         GeraeteList.ItemsSource = filteredList.ToList();
     }
