@@ -206,6 +206,22 @@ public partial class MainPage : ContentPage
 
     private async void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
+        if (sender == InternCheckBox && e.Value)
+        {
+            // Intern angeklickt → Extern ausschalten
+            ExternCheckBox.CheckedChanged -= OnFilterChanged;
+            ExternCheckBox.IsChecked = false;
+            ExternCheckBox.CheckedChanged += OnFilterChanged;
+        }
+        else if (sender == ExternCheckBox && e.Value)
+        {
+            // Extern angeklickt → Intern ausschalten
+            InternCheckBox.CheckedChanged -= OnFilterChanged;
+            InternCheckBox.IsChecked = false;
+            InternCheckBox.CheckedChanged += OnFilterChanged;
+        }
+
+        // Filter anwenden
         if (Geraete == null)
             return;
 
@@ -220,13 +236,12 @@ public partial class MainPage : ContentPage
         else if (!showIntern && showExtern)
             filteredList = allGeraete.Where(g => !g.IsIntern);
 
-        // Update the observable collection itself
         Geraete.Clear();
         foreach (var g in filteredList)
             Geraete.Add(g);
 
-        // Always keep CollectionView bound to Geraete
         GeraeteList.ItemsSource = Geraete;
     }
+
 
 }
