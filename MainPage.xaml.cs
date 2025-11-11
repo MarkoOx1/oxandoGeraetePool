@@ -178,23 +178,29 @@ public partial class MainPage : ContentPage
     }
 
 
-    private void OnFilterChanged(object sender, CheckedChangedEventArgs e)
+    private async void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
-        if (Geraete == null || Geraete.Count == 0)
+        if (Geraete == null)
             return;
 
         bool showIntern = InternCheckBox.IsChecked;
         bool showExtern = ExternCheckBox.IsChecked;
 
-        IEnumerable<Geraet> filteredList = Geraete;
+        var allGeraete = await _database.GetGeraeteAsync();
+        IEnumerable<Geraet> filteredList = allGeraete;
 
         if (showIntern && !showExtern)
-            filteredList = Geraete.Where(g => g.IsIntern);
+            filteredList = allGeraete.Where(g => g.IsIntern);
         else if (!showIntern && showExtern)
-            filteredList = Geraete.Where(g => !g.IsIntern);
-        else if (!showIntern && !showExtern)
-            filteredList = Geraete;
+            filteredList = allGeraete.Where(g => !g.IsIntern);
 
-        GeraeteList.ItemsSource = filteredList.ToList();
+        // Update the observable collection itself
+        Geraete.Clear();
+        foreach (var g in filteredList)
+            Geraete.Add(g);
+
+        // Always keep CollectionView bound to Geraete
+        GeraeteList.ItemsSource = Geraete;
     }
+
 }
