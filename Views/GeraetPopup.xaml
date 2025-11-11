@@ -79,6 +79,13 @@
                 <!-- ===== Input Fields ===== -->
                 <VerticalStackLayout Spacing="10">
 
+                    <!-- Kategorie -->
+                    <Label Text="Kategorie" FontAttributes="Bold" Margin="0,10,0,0"/>
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <RadioButton x:Name="InternRadio" Content="Intern" GroupName="KategorieGroup" />
+                        <RadioButton x:Name="ExternRadio" Content="Extern" GroupName="KategorieGroup" />
+                    </HorizontalStackLayout>
+
                     <Label Text="Kunde" Style="{StaticResource LabelStyle}"/>
                     <Frame Style="{StaticResource EntryFrameStyle}">
                         <Entry x:Name="KundeEntry" Placeholder="z. B. Max Mustermann" BackgroundColor="Transparent"/>
@@ -126,20 +133,12 @@
                     </Frame>
 
                     <Label Text="An Kunde zurückgeschickt?" Style="{StaticResource LabelStyle}"/>
-                    <Frame Style="{StaticResource EntryFrameStyle}">
-                        <Entry x:Name="AnKundeZurueckgeschicktEntry" Placeholder="Ja / Nein" BackgroundColor="Transparent"/>
-                    </Frame>
-                    
+                    <DatePicker x:Name="AnKundeZurueckgeschicktEntry" Format="dd.MM.yyyy"/>
+
                     <Label Text="Kommentar:" Style="{StaticResource LabelStyle}"/>
-                    <Entry x:Name="Kommentar2Entry" Placeholder="Kommentar hinzufügen"/>
-
-
-                    <!-- Kategorie -->
-                    <Label Text="Kategorie" FontAttributes="Bold" Margin="0,10,0,0"/>
-                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                        <RadioButton x:Name="InternRadio" Content="Intern" GroupName="KategorieGroup" />
-                        <RadioButton x:Name="ExternRadio" Content="Extern" GroupName="KategorieGroup" />
-                    </HorizontalStackLayout>
+                    <Frame Style="{StaticResource EntryFrameStyle}">
+                        <Entry x:Name="Kommentar2Entry" Placeholder="Kommentar hinzufügen" BackgroundColor="Transparent"/>
+                    </Frame>
 
                 </VerticalStackLayout>
 

@@ -187,18 +187,18 @@
                             <ColumnDefinition Width="2*" />
                         </Grid.ColumnDefinitions>
 
-                        <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
-                        <Label Text="Gerät" Grid.Column="1" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
-                        <Label Text="Hersteller" Grid.Column="2" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
-                        <Label Text="Modell" Grid.Column="3" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
-                        <Label Text="Gerät Nr." Grid.Column="4" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
-                        <Label Text="Geliefert" Grid.Column="5" Style="{StaticResource HeaderStyle}"/>
-                        <Label Text="Zubehör" Grid.Column="6" Style="{StaticResource HeaderStyle}"/>
-                        <Label Text="Wo aktuell" Grid.Column="7" Style="{StaticResource HeaderStyle}" />
-                        <Label Text="Abholdatum" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
-                        <Label Text="Ex Besitzer" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
-                        <Label Text="Zurückgeschickt" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
-                        <Label Text="Kategorie" Grid.Column="11" Style="{StaticResource HeaderStyle}"/>
+                        <Label Text="Kunde" Grid.Column="1" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                        <Label Text="Gerät" Grid.Column="2" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                        <Label Text="Hersteller" Grid.Column="3" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
+                        <Label Text="Modell" Grid.Column="4" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
+                        <Label Text="Gerät Nr." Grid.Column="5" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
+                        <Label Text="Geliefert" Grid.Column="6" Style="{StaticResource HeaderStyle}"/>
+                        <Label Text="Zubehör" Grid.Column="7" Style="{StaticResource HeaderStyle}"/>
+                        <Label Text="Wo aktuell" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
+                        <Label Text="Abholdatum" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
+                        <Label Text="Ex Besitzer" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
+                        <Label Text="Zurückgeschickt" Grid.Column="11" Style="{StaticResource HeaderStyle}" />
+                        <Label Text="Kategorie" Grid.Column="0" Style="{StaticResource HeaderStyle}"/>
                         <Label Text="Kommentar" Grid.Column="12" Style="{StaticResource HeaderStyle}"/>
                     </Grid>
                 </ScrollView>
@@ -234,19 +234,19 @@
                                     <!-- Kommentar -->
                                 </Grid.ColumnDefinitions>
 
-                                <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
-                                <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                <Label Text="{Binding Modell}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding Kunde}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
+                                <Label Text="{Binding GeraetName}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Hersteller}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <Label Text="{Binding Modell}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding GeraetNr}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Kommentar}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
                                 <!-- renamed -->
-                                <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
-                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
+                                <Label Text="{Binding WoAktuell}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
+                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding ExBesitzer}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding AnKundeZurueckgeschickt, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding KategorieText}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
                                 <Label Text="{Binding Kommentar2}" Grid.Column="12" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,0,0"/>
                                 <!-- NEW -->
 

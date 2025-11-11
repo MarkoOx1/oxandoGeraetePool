@@ -108,7 +108,7 @@ namespace oxandoGeraetePool.Services
             AddChange("Wo aktuell", oldGeraet.WoAktuell, newGeraet.WoAktuell);
             AddChange("Abholdatum", oldGeraet.Abholdatum.ToString("dd.MM.yyyy"), newGeraet.Abholdatum.ToString("dd.MM.yyyy"));
             AddChange("Ex-Besitzer", oldGeraet.ExBesitzer, newGeraet.ExBesitzer);
-            AddChange("Zurückgeschickt", oldGeraet.AnKundeZurueckgeschickt, newGeraet.AnKundeZurueckgeschickt);
+            AddChange("Zurückgeschickt", oldGeraet.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy"), newGeraet.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy"));
             AddChange("Kategorie", oldGeraet.IsIntern ? "Intern" : "Extern", newGeraet.IsIntern ? "Intern" : "Extern");
 
             return changes.Count > 0

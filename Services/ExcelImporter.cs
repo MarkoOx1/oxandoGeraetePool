@@ -43,7 +43,6 @@ namespace oxandoGeraetePool.Services
                         Kommentar = row.Cell(8).GetString(),
                         WoAktuell = row.Cell(9).GetString(),
                         ExBesitzer = row.Cell(11).GetString(),
-                        AnKundeZurueckgeschickt = row.Cell(12).GetString(),
                         IsIntern = false
                     };
 

@@ -19,7 +19,7 @@ namespace oxandoGeraetePool.Models
         public string WoAktuell { get; set; }
         public DateTime Abholdatum { get; set; }
         public string ExBesitzer { get; set; }
-        public string AnKundeZurueckgeschickt { get; set; }
+        public DateTime AnKundeZurueckgeschickt { get; set; }
 
         private bool _isIntern;
         public bool IsIntern
