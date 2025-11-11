@@ -33,6 +33,32 @@ public partial class MainPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        var geraeteAusDb = await _database.GetGeraeteAsync();
+
+        if (geraeteAusDb.Count == 0)
+        {
+            try
+            {
+                using var stream = await FileSystem.OpenAppPackageFileAsync("geraete.xlsx");
+
+                string tempPath = Path.Combine(FileSystem.CacheDirectory, "geraete_temp.xlsx");
+                using (var fileStream = File.Create(tempPath))
+                {
+                    await stream.CopyToAsync(fileStream);
+                }
+
+                var importer = new ExcelImporter(_database);
+                int imported = await importer.ImportFromExcelAsync(tempPath);
+
+                await DisplayAlert("Import abgeschlossen", $"{imported} Geräte erfolgreich importiert.", "OK");
+            }
+            catch (Exception ex)
+            {
+                await DisplayAlert("Fehler beim Import", ex.Message, "OK");
+            }
+        }
+
         await LadeGeraeteAsync();
     }
 
