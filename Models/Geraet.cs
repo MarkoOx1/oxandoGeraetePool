@@ -13,7 +13,7 @@ namespace oxandoGeraetePool.Models
         public string Hersteller { get; set; }
         public string Modell { get; set; }
         public string GeraetNr { get; set; }
-
+        public string Kommentar2 { get; set; }
         public DateTime Geliefert { get; set; }
         public string Kommentar { get; set; }
         public string WoAktuell { get; set; }

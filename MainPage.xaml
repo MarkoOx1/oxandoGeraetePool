@@ -1,5 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -9,14 +8,12 @@
 
     <ContentPage.Resources>
         <converters:InternExternColorConverter x:Key="InternExternColorConverter"/>
-        <!-- Corporate Colors -->
         <Color x:Key="Grun">#94C11F</Color>
         <Color x:Key="Himbeere">#B71559</Color>
         <Color x:Key="Dunkelgrau">#6e6e6d</Color>
         <Color x:Key="Hellgrau">#aeadad</Color>
         <Color x:Key="Weiss">#FFFFFF</Color>
 
-        <!-- Header Style -->
         <Style x:Key="HeaderStyle" TargetType="Label">
             <Setter Property="TextColor" Value="{StaticResource Weiss}"/>
             <Setter Property="FontSize" Value="16"/>
@@ -26,7 +23,6 @@
             <Setter Property="Padding" Value="4,6"/>
         </Style>
 
-        <!-- Cell Style -->
         <Style x:Key="CellStyle" TargetType="Label">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="TextColor" Value="Black"/>
@@ -37,26 +33,17 @@
     </ContentPage.Resources>
 
     <Grid>
-
-        <!-- Hintergrund: InputTransparent damit Touchs nicht blockiert werden -->
-        <Image
-            Source="background.jpg"    
-            Aspect="AspectFill"
-            Opacity="0.25"
-            InputTransparent="True"/>
-
+        <Image Source="background.jpg" Aspect="AspectFill" Opacity="0.25" InputTransparent="True"/>
         <BoxView Color="#10000000" InputTransparent="True" />
 
-        <!-- Haupt-Grid mit drei Zeilen: Toolbar, Header, Liste (die letzte Zeile ist *) -->
         <Grid Padding="20,10" RowSpacing="20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <!-- Toolbar -->
                 <RowDefinition Height="Auto"/>
-                <!-- Header -->
                 <RowDefinition Height="*"/>
-                <!-- Liste füllt Rest (wichtig für Scroll) -->
             </Grid.RowDefinitions>
+
+            <!-- TOOLBAR -->
 
             <!-- TOOLBAR (Row 0) -->
             <Frame Grid.Row="0" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="Transparent" HorizontalOptions="FillAndExpand">
@@ -180,8 +167,8 @@
                 </Grid>
             </Frame>
 
-            <!-- HEADER (Row 1) -->
-            <Frame Grid.Row="1" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
+            <Frame Grid.Row="1" HasShadow="True" CornerRadius="12" Padding="10"
+                   BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                     <Grid ColumnSpacing="5" Padding="0" HorizontalOptions="FillAndExpand">
                         <Grid.ColumnDefinitions>
@@ -197,6 +184,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="2*" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
                         </Grid.ColumnDefinitions>
 
                         <Label Text="Kunde" Grid.Column="0" Style="{StaticResource HeaderStyle}" Padding="50,0,0,0"/>
@@ -205,24 +193,26 @@
                         <Label Text="Modell" Grid.Column="3" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
                         <Label Text="Gerät Nr." Grid.Column="4" Style="{StaticResource HeaderStyle}" Padding="20,0,0,0"/>
                         <Label Text="Geliefert" Grid.Column="5" Style="{StaticResource HeaderStyle}"/>
-                        <Label Text="Kommentar" Grid.Column="6" Style="{StaticResource HeaderStyle}" />
+                        <Label Text="Zubehör" Grid.Column="6" Style="{StaticResource HeaderStyle}"/>
                         <Label Text="Wo aktuell" Grid.Column="7" Style="{StaticResource HeaderStyle}" />
                         <Label Text="Abholdatum" Grid.Column="8" Style="{StaticResource HeaderStyle}" />
                         <Label Text="Ex Besitzer" Grid.Column="9" Style="{StaticResource HeaderStyle}" />
                         <Label Text="Zurückgeschickt" Grid.Column="10" Style="{StaticResource HeaderStyle}" />
                         <Label Text="Kategorie" Grid.Column="11" Style="{StaticResource HeaderStyle}"/>
+                        <Label Text="Kommentar" Grid.Column="12" Style="{StaticResource HeaderStyle}"/>
                     </Grid>
                 </ScrollView>
             </Frame>
 
-            <!-- DATA LIST (Row 2) - diese Zeile füllt den Rest und erlaubt Scroll -->
-            <Frame Grid.Row="2" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
-                <CollectionView 
-                      x:Name="GeraeteList" 
-                      ItemsSource="{Binding Geraete}"
-                      SelectionMode="Multiple"
-                      SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}"
-                      VerticalOptions="FillAndExpand">
+            <!-- DATA LIST -->
+            <Frame Grid.Row="2" HasShadow="True" CornerRadius="12" Padding="10"
+                   BackgroundColor="{StaticResource Grun}"
+                   HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                <CollectionView x:Name="GeraeteList"
+                                ItemsSource="{Binding Geraete}"
+                                SelectionMode="Multiple"
+                                SelectedItems="{Binding SelectedGeraet, Mode=TwoWay}"
+                                VerticalOptions="FillAndExpand">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Grid BackgroundColor="{StaticResource Grun}">
@@ -234,14 +224,16 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
+                                    <!-- Zubehör -->
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <!-- Kommentar -->
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Bindings -->
                                 <Label Text="{Binding Kunde}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
                                 <Label Text="{Binding GeraetName}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding Hersteller}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
@@ -249,13 +241,15 @@
                                 <Label Text="{Binding GeraetNr}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding Kommentar}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
+                                <!-- renamed -->
                                 <Label Text="{Binding WoAktuell}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
                                 <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding ExBesitzer}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding AnKundeZurueckgeschickt}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}"  TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
+                                <Label Text="{Binding KategorieText}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
+                                <Label Text="{Binding Kommentar2}" Grid.Column="12" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,0,0"/>
+                                <!-- NEW -->
 
-                                <!-- Visual States -->
                                 <VisualStateManager.VisualStateGroups>
                                     <VisualStateGroup Name="CommonStates">
                                         <VisualState Name="Normal">
@@ -270,13 +264,11 @@
                                         </VisualState>
                                     </VisualStateGroup>
                                 </VisualStateManager.VisualStateGroups>
-
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
             </Frame>
-
         </Grid>
     </Grid>
 </ContentPage>

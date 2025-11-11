@@ -38,7 +38,7 @@ public partial class GeraetPopup : Popup
         AbholdatumEntry.Date = geraetZumBearbeiten.Abholdatum;
         ExBesitzerEntry.Text = geraetZumBearbeiten.ExBesitzer;
         AnKundeZurueckgeschicktEntry.Text = geraetZumBearbeiten.AnKundeZurueckgeschickt;
-
+        Kommentar2Entry.Text = geraetZumBearbeiten.Kommentar2;
         InternRadio.IsChecked = geraetZumBearbeiten.IsIntern;
         ExternRadio.IsChecked = !geraetZumBearbeiten.IsIntern;
     }
@@ -67,6 +67,7 @@ public partial class GeraetPopup : Popup
             _bearbeitetesGeraet.WoAktuell = WoAktuellEntry.Text;
             _bearbeitetesGeraet.Abholdatum = AbholdatumEntry.Date;
             _bearbeitetesGeraet.ExBesitzer = ExBesitzerEntry.Text;
+            _bearbeitetesGeraet.Kommentar2 = Kommentar2Entry.Text;
             _bearbeitetesGeraet.AnKundeZurueckgeschickt = AnKundeZurueckgeschicktEntry.Text;
             _bearbeitetesGeraet.IsIntern = isIntern;
 
