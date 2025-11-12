@@ -29,7 +29,6 @@ namespace oxandoGeraetePool.Services
             using var workbook = new XLWorkbook();
             var ws = workbook.Worksheets.Add("Geraete");
 
-            // Headerzeile
             string[] headers =
             {
                 "Id", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenummer",
@@ -52,13 +51,31 @@ namespace oxandoGeraetePool.Services
                 ws.Cell(row, 5).Value = g.Hersteller;
                 ws.Cell(row, 6).Value = g.Modell;
                 ws.Cell(row, 7).Value = g.GeraetNr;
-                ws.Cell(row, 8).Value = g.Geliefert == DateTime.MinValue ? "" : g.Geliefert.ToString("dd.MM.yyyy");
+
+                if (g.Geliefert > DateTime.MinValue)
+                {
+                    ws.Cell(row, 8).Value = g.Geliefert;
+                    ws.Cell(row, 8).Style.DateFormat.Format = "dd.MM.yyyy";
+                }
+
                 ws.Cell(row, 9).Value = g.Kommentar;
                 ws.Cell(row, 10).Value = g.Kommentar2;
                 ws.Cell(row, 11).Value = g.WoAktuell;
-                ws.Cell(row, 12).Value = g.Abholdatum == DateTime.MinValue ? "" : g.Abholdatum.ToString("dd.MM.yyyy");
+
+                if (g.Abholdatum > DateTime.MinValue)
+                {
+                    ws.Cell(row, 12).Value = g.Abholdatum;
+                    ws.Cell(row, 12).Style.DateFormat.Format = "dd.MM.yyyy";
+                }
+
                 ws.Cell(row, 13).Value = g.ExBesitzer;
-                ws.Cell(row, 14).Value = g.AnKundeZurueckgeschickt == DateTime.MinValue ? "" : g.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy");
+
+                if (g.AnKundeZurueckgeschickt > DateTime.MinValue)
+                {
+                    ws.Cell(row, 14).Value = g.AnKundeZurueckgeschickt;
+                    ws.Cell(row, 14).Style.DateFormat.Format = "dd.MM.yyyy";
+                }
+
                 row++;
             }
 
