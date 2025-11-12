@@ -203,6 +203,35 @@ public partial class MainPage : ContentPage
         }
     }
 
+    // Excel Export
+    private async void OnExportExcelClicked(object sender, EventArgs e)
+    {
+        try
+        {
+            var exporter = new ExcelExporter(_database);
+            string excelPath = await exporter.ExportToExcelAsync();
+
+            await DisplayAlert("Export erfolgreich", $"Excel-Datei gespeichert unter:\n{excelPath}", "OK");
+
+            // Optional: automatisch öffnen (sofern vom Gerät unterstützt)
+            try
+            {
+                var file = new ReadOnlyFile(excelPath);
+                var request = new OpenFileRequest { File = file };
+                await Launcher.OpenAsync(request);
+            }
+            catch
+            {
+                // Falls kein passendes Programm vorhanden ist, einfach ignorieren
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Fehler beim Export", ex.Message, "OK");
+        }
+    }
+
+
 
     private async void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
