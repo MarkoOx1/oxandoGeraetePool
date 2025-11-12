@@ -203,36 +203,6 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // Excel Export
-    private async void OnExportExcelClicked(object sender, EventArgs e)
-    {
-        try
-        {
-            var exporter = new ExcelExporter(_database);
-            string excelPath = await exporter.ExportToExcelAsync();
-
-            await DisplayAlert("Export erfolgreich", $"Excel-Datei gespeichert unter:\n{excelPath}", "OK");
-
-            // Optional: automatisch öffnen (sofern vom Gerät unterstützt)
-            try
-            {
-                var file = new ReadOnlyFile(excelPath);
-                var request = new OpenFileRequest { File = file };
-                await Launcher.OpenAsync(request);
-            }
-            catch
-            {
-                // Falls kein passendes Programm vorhanden ist, einfach ignorieren
-            }
-        }
-        catch (Exception ex)
-        {
-            await DisplayAlert("Fehler beim Export", ex.Message, "OK");
-        }
-    }
-
-
-
     private async void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
         if (sender == InternCheckBox && e.Value)
@@ -272,5 +242,58 @@ public partial class MainPage : ContentPage
         GeraeteList.ItemsSource = Geraete;
     }
 
+    private async void OnExportExcelClicked(object sender, EventArgs e)
+    {
+        try
+        {
+            string filePath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                $"geraete_export_{DateTime.Now:yyyyMMdd_HHmm}.xlsx");
 
+            using var workbook = new ClosedXML.Excel.XLWorkbook();
+            var ws = workbook.Worksheets.Add("Geräte");
+
+            // Header
+            string[] headers = { "ID", "Kategorie", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenr", "Geliefert", "Zubehör", "Wo aktuell", "Abholdatum", "Ex-Besitzer", "Zurückgeschickt","Kommentar" };
+            for (int i = 0; i < headers.Length; i++)
+                ws.Cell(1, i + 1).Value = headers[i];
+
+            // Daten
+            int row = 2;
+            foreach (var g in Geraete)
+            {
+                ws.Cell(row, 2).Value = g.IsIntern ? "Intern" : "Extern";
+                ws.Cell(row, 1).Value = g.Id;
+                ws.Cell(row, 3).Value = g.Kunde;
+                ws.Cell(row, 4).Value = g.GeraetName;
+                ws.Cell(row, 5).Value = g.Hersteller;
+                ws.Cell(row, 6).Value = g.Modell;
+                ws.Cell(row, 7).Value = g.GeraetNr;
+                ws.Cell(row, 8).Value = g.Geliefert.ToString("dd.MM.yyyy");
+                ws.Cell(row, 9).Value = g.Kommentar;
+                ws.Cell(row, 10).Value = g.WoAktuell;
+                ws.Cell(row, 11).Value = g.Abholdatum.ToString("dd.MM.yyyy");
+                ws.Cell(row, 12).Value = g.ExBesitzer;
+                ws.Cell(row, 13).Value = g.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy");
+                ws.Cell(row, 14).Value = g.Kommentar2;
+                row++;
+            }
+
+            ws.Columns().AdjustToContents();
+            workbook.SaveAs(filePath);
+
+            await DisplayAlert("Export erfolgreich", $"Excel-Datei gespeichert unter:\n{filePath}", "OK");
+            await Launcher.OpenAsync(new OpenFileRequest { File = new ReadOnlyFile(filePath) });
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Fehler", $"Export fehlgeschlagen: {ex.Message}", "OK");
+        }
+    }
+
+
+    private void OnMenuToggleClicked(object sender, EventArgs e)
+    {
+        MenuPanel.IsVisible = !MenuPanel.IsVisible;
+    }
 }

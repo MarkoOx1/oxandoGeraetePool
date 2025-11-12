@@ -43,11 +43,9 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- TOOLBAR -->
-
-            <!-- TOOLBAR (Row 0) -->
+            <!-- ==================== TOOLBAR ==================== -->
             <Frame Grid.Row="0" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="Transparent" HorizontalOptions="FillAndExpand">
-                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
 
                     <!-- Search Button -->
                     <Button 
@@ -71,24 +69,10 @@
                         CornerRadius="8"
                         WidthRequest="50"
                         HeightRequest="50"
-                        Clicked="OnRefreshClicked"
-                        />
+                        Clicked="OnRefreshClicked"/>
 
-                    <!-- History Button -->
-                    <Button
-                        Grid.Column="2"
-                        Text="📜"
-                        BackgroundColor="#A0522D"
-                        TextColor="White"
-                        FontSize="18"
-                        CornerRadius="8"
-                        WidthRequest="50"
-                        HeightRequest="50"
-                        Clicked="OnHistoryClicked"
-                        />
-
-                    <!-- Extern -->
-                    <HorizontalStackLayout Grid.Column="3" Spacing="1" VerticalOptions="Center">
+                    <!-- Filter: Extern -->
+                    <HorizontalStackLayout Grid.Column="2" Spacing="1" VerticalOptions="Center">
                         <CheckBox x:Name="ExternCheckBox"
                                   CheckedChanged="OnFilterChanged"
                                   VerticalOptions="Center"
@@ -101,8 +85,8 @@
                                Padding="0,0,30,0"/>
                     </HorizontalStackLayout>
 
-                    <!-- Intern -->
-                    <HorizontalStackLayout Grid.Column="4" Spacing="2" VerticalOptions="Center">
+                    <!-- Filter: Intern -->
+                    <HorizontalStackLayout Grid.Column="3" Spacing="2" VerticalOptions="Center">
                         <CheckBox x:Name="InternCheckBox"
                                   CheckedChanged="OnFilterChanged"
                                   VerticalOptions="Center"
@@ -114,72 +98,40 @@
                                Margin="-80,-1,0,0" />
                     </HorizontalStackLayout>
 
-                    <BoxView Grid.Column="6"/>
+                    <!-- Menü-Button -->
+                    <HorizontalStackLayout Grid.Column="5" HorizontalOptions="End" VerticalOptions="Center">
+                        <Button 
+                            x:Name="MenuButton"
+                            Text="☰"
+                            BackgroundColor="{StaticResource Dunkelgrau}"
+                            TextColor="{StaticResource Weiss}"
+                            FontSize="18"
+                            CornerRadius="8"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            Clicked="OnMenuToggleClicked"/>
 
-                    <!-- Add Button -->
-                    <Button 
-                        Grid.Column="7"
-                        Text="➕"
-                        BackgroundColor="{StaticResource Grun}"
-                        TextColor="{StaticResource Weiss}"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="90"
-                        Clicked="OnAddClicked"/>
-
-                    <!-- Delete Button -->
-                    <Button 
-                        Grid.Column="8"
-                        Text="🗑️"
-                        BackgroundColor="{StaticResource Himbeere}"
-                        TextColor="{StaticResource Weiss}"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="90"
-                        Clicked="OnDeleteSelectedClicked"/>
-
-                    <!-- Edit Button -->
-                    <Button 
-                        Grid.Column="9"
-                        Text="✏️"
-                        BackgroundColor="{StaticResource Dunkelgrau}"
-                        TextColor="{StaticResource Weiss}"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="90"
-                        Clicked="OnEditClicked"/>
-
-                    <!-- PDF Button -->
-                    <Button
-                         Grid.Column="10"
-                         Text="📄"
-                         BackgroundColor="#FFA500"
-                         TextColor="{StaticResource Weiss}"
-                         FontAttributes="Bold"
-                         CornerRadius="8"
-                         Padding="12,6"
-                         WidthRequest="90"
-                         Clicked="OnExportPdfClicked"/>
-
-                    <!-- Excel Export Button -->
-                    <Button
-                        Grid.Column="11"
-                        Text="📊"
-                        BackgroundColor="#0078D7"
-                        TextColor="{StaticResource Weiss}"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="90"
-                        Clicked="OnExportExcelClicked"/>
-
+                        <StackLayout x:Name="MenuPanel"
+                                     IsVisible="False"
+                                     Spacing="5"
+                                     Padding="5"
+                                     BackgroundColor="Transparent"
+                                     WidthRequest="150"
+                                     HorizontalOptions="End">
+                            <Button Text="➕ Hinzufügen" Clicked="OnAddClicked" BackgroundColor="{StaticResource Grun}" TextColor="White" FontAttributes="Bold"/>
+                            <Button Text="🗑️ Löschen" Clicked="OnDeleteSelectedClicked" BackgroundColor="{StaticResource Himbeere}" TextColor="White" FontAttributes="Bold"/>
+                            <Button Text="✏️ Bearbeiten" Clicked="OnEditClicked" BackgroundColor="{StaticResource Dunkelgrau}" TextColor="White" FontAttributes="Bold"/>
+                            <Button Text="📄 PDF Export" Clicked="OnExportPdfClicked" BackgroundColor="#FFA500" TextColor="White" FontAttributes="Bold"/>
+                            <Button Text="📊 Excel Export" Clicked="OnExportExcelClicked" BackgroundColor="#3B82F6" TextColor="White" FontAttributes="Bold"/>
+                            <Button Text="📜 Verlauf" Clicked="OnHistoryClicked" BackgroundColor="#A0522D" TextColor="White" FontAttributes="Bold"/>
+                        </StackLayout>
+                    </HorizontalStackLayout>
                 </Grid>
             </Frame>
 
-            <Frame Grid.Row="1" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
+            <!-- ==================== HEADER ==================== -->
+            <Frame Grid.Row="1" HasShadow="True" CornerRadius="12" Padding="10"
+                   BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand">
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                     <Grid ColumnSpacing="5" Padding="0" HorizontalOptions="FillAndExpand">
                         <Grid.ColumnDefinitions>
@@ -215,10 +167,9 @@
                 </ScrollView>
             </Frame>
 
-            <!-- DATA LIST -->
-            <Frame Grid.Row="2" HasShadow="True" CornerRadius="12" Padding="10"
-                   BackgroundColor="{StaticResource Grun}"
-                   HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+            <!-- ==================== GERÄTE LISTE ==================== -->
+            <Frame Grid.Row="2" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="{StaticResource Grun}" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+
                 <CollectionView x:Name="GeraeteList"
                                 ItemsSource="{Binding Geraete}"
                                 SelectionMode="Multiple"
@@ -235,31 +186,27 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
-                                    <!-- Zubehör -->
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
-                                    <!-- Kommentar -->
                                 </Grid.ColumnDefinitions>
 
-                                <Label Text="{Binding Kunde}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
-                                <Label Text="{Binding GeraetName}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Hersteller}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                <Label Text="{Binding Modell}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding GeraetNr}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding Kommentar}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                <!-- renamed -->
-                                <Label Text="{Binding WoAktuell}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
-                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding ExBesitzer}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
-                                <Label Text="{Binding AnKundeZurueckgeschickt, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
+                                <Label Text="{Binding Kunde}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding GeraetName}" Grid.Column="2" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding Hersteller}" Grid.Column="3" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding Modell}" Grid.Column="4" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding GeraetNr}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding Kommentar}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding WoAktuell}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding ExBesitzer}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
+                                <Label Text="{Binding AnKundeZurueckgeschickt, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
                                 <Label Text="{Binding KategorieText}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
-                                <Label Text="{Binding Kommentar2}" Grid.Column="12" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,0,0"/>
-                                <!-- NEW -->
+                                <Label Text="{Binding Kommentar2}" Grid.Column="12" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" />
 
                                 <VisualStateManager.VisualStateGroups>
                                     <VisualStateGroup Name="CommonStates">
