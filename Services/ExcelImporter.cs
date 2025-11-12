@@ -48,6 +48,7 @@ namespace oxandoGeraetePool.Services
 
                     g.Geliefert = ParseExcelDate(row.Cell(7));
                     g.Abholdatum = ParseExcelDate(row.Cell(10));
+                    g.AnKundeZurueckgeschickt = ParseExcelDate(row.Cell(12));
 
                     await _database.AddGeraetAsync(g);
                     importCount++;
@@ -70,7 +71,7 @@ namespace oxandoGeraetePool.Services
 
                 string value = cell.GetString();
                 if (string.IsNullOrWhiteSpace(value))
-                    return DateTime.MinValue;
+                    return DateTime.;
 
                 string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd", "MM/dd/yyyy" };
 
