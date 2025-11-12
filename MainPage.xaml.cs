@@ -290,10 +290,4 @@ public partial class MainPage : ContentPage
             await DisplayAlert("Fehler", $"Export fehlgeschlagen: {ex.Message}", "OK");
         }
     }
-
-
-    private void OnMenuToggleClicked(object sender, EventArgs e)
-    {
-        MenuPanel.IsVisible = !MenuPanel.IsVisible;
-    }
 }
