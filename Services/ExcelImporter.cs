@@ -71,7 +71,7 @@ namespace oxandoGeraetePool.Services
 
                 string value = cell.GetString();
                 if (string.IsNullOrWhiteSpace(value))
-                    return DateTime.;
+                    return DateTime.MinValue;
 
                 string[] formats = { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd", "MM/dd/yyyy" };
 
