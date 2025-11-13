@@ -87,6 +87,17 @@ namespace oxandoGeraetePool.Services
                             .ToListAsync();
         }
 
+        public Task<int> DeleteHistoryEntryAsync(int id)
+        {
+            return _database.Table<HistoryEntry>().DeleteAsync(h => h.Id == id);
+        }
+
+        public Task<int> ClearHistoryAsync()
+        {
+            return _database.DeleteAllAsync<HistoryEntry>();
+        }
+
+
         public string GetChangesText(Geraet oldGeraet, Geraet newGeraet)
         {
             var changes = new List<string>();
