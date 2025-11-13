@@ -31,7 +31,7 @@ namespace oxandoGeraetePool.Services
 
             string[] headers =
             {
-                "Id", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenummer",
+                "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenummer",
                 "Geliefert", "Zubehör (Kommentar)", "Kommentar2", "Wo aktuell",
                 "Abholdatum", "Ex-Besitzer", "Zurückgeschickt", "Kategorie"
             };
@@ -45,35 +45,34 @@ namespace oxandoGeraetePool.Services
             foreach (var g in geraete)
             {
                 ws.Cell(row, 1).Value = g.IsIntern ? "Intern" : "Extern";
-                ws.Cell(row, 2).Value = g.Id;
-                ws.Cell(row, 3).Value = g.Kunde;
-                ws.Cell(row, 4).Value = g.GeraetName;
-                ws.Cell(row, 5).Value = g.Hersteller;
-                ws.Cell(row, 6).Value = g.Modell;
-                ws.Cell(row, 7).Value = g.GeraetNr;
+                ws.Cell(row, 2).Value = g.Kunde;
+                ws.Cell(row, 3).Value = g.GeraetName;
+                ws.Cell(row, 4).Value = g.Hersteller;
+                ws.Cell(row, 5).Value = g.Modell;
+                ws.Cell(row, 6).Value = g.GeraetNr;
 
                 if (g.Geliefert > DateTime.MinValue)
                 {
-                    ws.Cell(row, 8).Value = g.Geliefert;
-                    ws.Cell(row, 8).Style.DateFormat.Format = "dd.MM.yyyy";
+                    ws.Cell(row, 7).Value = g.Geliefert;
+                    ws.Cell(row, 7).Style.DateFormat.Format = "dd.MM.yyyy";
                 }
 
-                ws.Cell(row, 9).Value = g.Kommentar;
-                ws.Cell(row, 10).Value = g.Kommentar2;
-                ws.Cell(row, 11).Value = g.WoAktuell;
+                ws.Cell(row, 8).Value = g.Kommentar;
+                ws.Cell(row, 9).Value = g.Kommentar2;
+                ws.Cell(row, 10).Value = g.WoAktuell;
 
                 if (g.Abholdatum > DateTime.MinValue)
                 {
-                    ws.Cell(row, 12).Value = g.Abholdatum;
-                    ws.Cell(row, 12).Style.DateFormat.Format = "dd.MM.yyyy";
+                    ws.Cell(row, 11).Value = g.Abholdatum;
+                    ws.Cell(row, 11).Style.DateFormat.Format = "dd.MM.yyyy";
                 }
 
-                ws.Cell(row, 13).Value = g.ExBesitzer;
+                ws.Cell(row, 12).Value = g.ExBesitzer;
 
                 if (g.AnKundeZurueckgeschickt > DateTime.MinValue)
                 {
-                    ws.Cell(row, 14).Value = g.AnKundeZurueckgeschickt;
-                    ws.Cell(row, 14).Style.DateFormat.Format = "dd.MM.yyyy";
+                    ws.Cell(row, 13).Value = g.AnKundeZurueckgeschickt;
+                    ws.Cell(row, 13).Style.DateFormat.Format = "dd.MM.yyyy";
                 }
 
                 row++;

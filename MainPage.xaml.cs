@@ -256,7 +256,7 @@ public partial class MainPage : ContentPage
             var ws = workbook.Worksheets.Add("Geräte");
 
             // Header (Spaltenüberschriften)
-            string[] headers = { "ID", "Kategorie", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenr", "Geliefert", "Zubehör", "Wo aktuell", "Abholdatum", "Ex-Besitzer", "Zurückgeschickt","Kommentar" };
+            string[] headers = { "Kategorie", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenr", "Geliefert", "Zubehör", "Wo aktuell", "Abholdatum", "Ex-Besitzer", "Zurückgeschickt","Kommentar" };
             for (int i = 0; i < headers.Length; i++)
                 ws.Cell(1, i + 1).Value = headers[i];
 
@@ -264,20 +264,19 @@ public partial class MainPage : ContentPage
             int row = 2;
             foreach (var g in Geraete)
             {
-                ws.Cell(row, 2).Value = g.IsIntern ? "Intern" : "Extern";
-                ws.Cell(row, 1).Value = g.Id;
-                ws.Cell(row, 3).Value = g.Kunde;
-                ws.Cell(row, 4).Value = g.GeraetName;
-                ws.Cell(row, 5).Value = g.Hersteller;
-                ws.Cell(row, 6).Value = g.Modell;
-                ws.Cell(row, 7).Value = g.GeraetNr;
-                ws.Cell(row, 8).Value = g.Geliefert.ToString("dd.MM.yyyy");
-                ws.Cell(row, 9).Value = g.Kommentar;
-                ws.Cell(row, 10).Value = g.WoAktuell;
-                ws.Cell(row, 11).Value = g.Abholdatum.ToString("dd.MM.yyyy");
-                ws.Cell(row, 12).Value = g.ExBesitzer;
-                ws.Cell(row, 13).Value = g.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy");
-                ws.Cell(row, 14).Value = g.Kommentar2;
+                ws.Cell(row, 1).Value = g.IsIntern ? "Intern" : "Extern";
+                ws.Cell(row, 2).Value = g.Kunde;
+                ws.Cell(row, 3).Value = g.GeraetName;
+                ws.Cell(row, 4).Value = g.Hersteller;
+                ws.Cell(row, 5).Value = g.Modell;
+                ws.Cell(row, 6).Value = g.GeraetNr;
+                ws.Cell(row, 7).Value = g.Geliefert.ToString("dd.MM.yyyy");
+                ws.Cell(row, 8).Value = g.Kommentar;
+                ws.Cell(row, 9).Value = g.WoAktuell;
+                ws.Cell(row, 10).Value = g.Abholdatum.ToString("dd.MM.yyyy");
+                ws.Cell(row, 11).Value = g.ExBesitzer;
+                ws.Cell(row, 12).Value = g.AnKundeZurueckgeschickt.ToString("dd.MM.yyyy");
+                ws.Cell(row, 13).Value = g.Kommentar2;
                 row++;
             }
 
