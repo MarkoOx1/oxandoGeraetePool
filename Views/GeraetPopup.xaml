@@ -6,14 +6,12 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
 
     <toolkit:Popup.Resources>
-        <!-- Corporate Colors -->
         <Color x:Key="Grun">#94C11F</Color>
         <Color x:Key="Himbeere">#B71559</Color>
         <Color x:Key="Dunkelgrau">#6e6e6d</Color>
         <Color x:Key="Hellgrau">#aeadad</Color>
         <Color x:Key="Weiss">#FFFFFF</Color>
 
-        <!-- Shared Styles -->
         <Style x:Key="LabelStyle" TargetType="Label">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="TextColor" Value="#333"/>

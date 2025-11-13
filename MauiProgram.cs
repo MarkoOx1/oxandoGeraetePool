@@ -20,7 +20,7 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        QuestPDF.Settings.License = LicenseType.Community; // free community license
+        QuestPDF.Settings.License = LicenseType.Community;
 
 
         return builder.Build();

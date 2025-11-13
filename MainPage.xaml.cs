@@ -182,7 +182,6 @@ public partial class MainPage : ContentPage
     }
 
     // PDF 
-
     private async void OnExportPdfClicked(object sender, EventArgs e)
     {
         try
@@ -203,6 +202,7 @@ public partial class MainPage : ContentPage
         }
     }
 
+    // Intern/Extern Filter
     private async void OnFilterChanged(object sender, CheckedChangedEventArgs e)
     {
         if (sender == InternCheckBox && e.Value)
@@ -242,6 +242,8 @@ public partial class MainPage : ContentPage
         GeraeteList.ItemsSource = Geraete;
     }
 
+
+    // Export to Excel Button
     private async void OnExportExcelClicked(object sender, EventArgs e)
     {
         try
@@ -253,7 +255,7 @@ public partial class MainPage : ContentPage
             using var workbook = new ClosedXML.Excel.XLWorkbook();
             var ws = workbook.Worksheets.Add("Geräte");
 
-            // Header
+            // Header (Spaltenüberschriften)
             string[] headers = { "ID", "Kategorie", "Kunde", "Gerät", "Hersteller", "Modell", "Gerätenr", "Geliefert", "Zubehör", "Wo aktuell", "Abholdatum", "Ex-Besitzer", "Zurückgeschickt","Kommentar" };
             for (int i = 0; i < headers.Length; i++)
                 ws.Cell(1, i + 1).Value = headers[i];

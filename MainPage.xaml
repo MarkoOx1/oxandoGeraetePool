@@ -44,8 +44,6 @@
             </Grid.RowDefinitions>
 
             <!-- TOOLBAR -->
-
-            <!-- TOOLBAR (Row 0) -->
             <Frame Grid.Row="0" HasShadow="True" CornerRadius="12" Padding="10" BackgroundColor="Transparent" HorizontalOptions="FillAndExpand">
                 <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto,Auto,Auto,Auto" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
 
@@ -235,14 +233,12 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
-                                    <!-- Zubehör -->
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="2*" />
-                                    <!-- Kommentar -->
                                 </Grid.ColumnDefinitions>
 
                                 <Label Text="{Binding Kunde}" Grid.Column="1" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0" />
@@ -252,14 +248,12 @@
                                 <Label Text="{Binding GeraetNr}" Grid.Column="5" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding Geliefert, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="6" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding Kommentar}" Grid.Column="7" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,1,0"/>
-                                <!-- renamed -->
                                 <Label Text="{Binding WoAktuell}" Grid.Column="8" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,2,0"/>
                                 <Label Text="{Binding Abholdatum, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="9" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding ExBesitzer}" Grid.Column="10" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding AnKundeZurueckgeschickt, StringFormat='{0:dd.MM.yyyy}'}" Grid.Column="11" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="0,0,1,0"/>
                                 <Label Text="{Binding KategorieText}" Grid.Column="0" Style="{StaticResource CellStyle}" TextColor="{Binding IsIntern, Converter={StaticResource InternExternColorConverter}}" FontAttributes="Bold" />
                                 <Label Text="{Binding Kommentar2}" Grid.Column="12" Style="{StaticResource CellStyle}" TextColor="{StaticResource Weiss}" Margin="1,0,0,0"/>
-                                <!-- NEW -->
 
                                 <VisualStateManager.VisualStateGroups>
                                     <VisualStateGroup Name="CommonStates">

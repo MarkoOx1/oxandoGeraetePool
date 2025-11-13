@@ -30,13 +30,12 @@ namespace oxandoGeraetePool.Models
                 if (_isIntern != value)
                 {
                     _isIntern = value;
-                    OnPropertyChanged();          // Notify IsIntern changed
-                    OnPropertyChanged(nameof(KategorieText)); // Also notify KategorieText
+                    OnPropertyChanged();          
+                    OnPropertyChanged(nameof(KategorieText)); 
                 }
             }
         }
 
-        // Computed property for UI
         public string KategorieText => IsIntern ? "Intern" : "Extern";
 
         public event PropertyChangedEventHandler PropertyChanged;
